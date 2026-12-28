@@ -32,4 +32,5 @@ jobs:
           git config user.email "bot@compsnipe.local"
           git add data.json
           git diff --staged --quiet || git commit -m "Auto-update 7DP competitions"
+          git pull --rebase
           git push
