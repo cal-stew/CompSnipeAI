@@ -2,11 +2,11 @@ name: Update 7 Days Performance Comps
 
 on:
   schedule:
-    - cron: "*/15 * * * *"  # Runs every 30 minutes
-  workflow_dispatch:        # Lets you click "Run workflow" manually to test
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
 
 permissions:
-  contents: write           # Required so GitHub can save data.json
+  contents: write
 
 jobs:
   scrape:
@@ -20,8 +20,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
-        run: pip install cloudscraper beautifulsoup4
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install chromium
 
       - name: Run scraper
         run: python scraper.py
@@ -30,7 +32,7 @@ jobs:
         run: |
           git config user.name "CompSnipe Bot"
           git config user.email "bot@compsnipe.local"
+          git pull --rebase --autostash
           git add data.json
           git diff --staged --quiet || git commit -m "Auto-update 7DP competitions"
-          git pull --rebase
           git push
