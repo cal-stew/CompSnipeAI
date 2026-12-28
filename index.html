@@ -1,9 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CompSnipe UK — EV, Ticket Sizing &amp; 60m Alert Analyser</title>
+  <title>CompSnipe UK — Live 7DP Sync, EV &amp; Bankroll Analyser</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -20,10 +21,10 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            canvas: '#0b0f17',
-            surface: '#131a26',
-            surfaceLight: '#1a2333',
-            borderSubtle: '#232e42',
+            canvas: '#0b0f19',
+            surface: '#131a2a',
+            surfaceLight: '#1a2338',
+            borderSubtle: '#232f46',
           },
         },
       },
@@ -31,7 +32,7 @@
   </script>
   <style>
     body {
-      background-color: #0b0f17;
+      background-color: #0b0f19;
       color: #f1f5f9;
     }
     .tabular-nums {
@@ -47,7 +48,7 @@
     input[type='range'].snipe-slider::-webkit-slider-runnable-track {
       height: 6px;
       border-radius: 9999px;
-      background: #232e42;
+      background: #232f46;
     }
     input[type='range'].snipe-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
@@ -56,7 +57,7 @@
       width: 16px;
       border-radius: 9999px;
       background: #10b981;
-      border: 2px solid #0b0f17;
+      border: 2px solid #0b0f19;
       margin-top: -5px;
       box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28);
       transition: transform 0.15s ease;
@@ -67,14 +68,14 @@
     input[type='range'].snipe-slider::-moz-range-track {
       height: 6px;
       border-radius: 9999px;
-      background: #232e42;
+      background: #232f46;
     }
     input[type='range'].snipe-slider::-moz-range-thumb {
       height: 16px;
       width: 16px;
       border-radius: 9999px;
       background: #10b981;
-      border: 2px solid #0b0f17;
+      border: 2px solid #0b0f19;
       box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28);
     }
     /* Custom Scrollbar */
@@ -83,10 +84,10 @@
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #0b0f17;
+      background: #0b0f19;
     }
     ::-webkit-scrollbar-thumb {
-      background: #232e42;
+      background: #232f46;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
@@ -94,18 +95,18 @@
     }
   </style>
 </head>
-<body class="bg-[#0b0f17] text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="bg-[#0b0f19] text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <!-- Persistent In-App Snipe Alert Toast Stack (Bottom Right) -->
+  <!-- Persistent In-App Snipe Alert Toast Stack -->
   <div id="toast-stack" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2.5 w-80 sm:w-96 max-w-[calc(100vw-2rem)] pointer-events-none"></div>
 
   <!-- Top Header & Control Bar -->
-  <header class="sticky top-0 z-30 bg-[#0b0f17]/95 backdrop-blur-md border-b border-[#232e42]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-3.5">
-      <!-- Row 1: Brand, Live Clock, Notification Controls, Add Comp -->
+  <header class="sticky top-0 z-30 bg-[#0b0f19]/95 backdrop-blur-md border-b border-[#232f46]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-3">
+      <!-- Row 1: Brand, Sync Status, Refresh, Alerts, Add -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <!-- Brand & Clock -->
-        <div class="flex items-center justify-between lg:justify-start gap-3">
+        <!-- Brand & Sync Status Badge -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -114,31 +115,41 @@
             </div>
             <div>
               <div class="flex items-center gap-2">
-                <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">CompSnipe UK</h1>
-                <span id="live-clock" class="px-2 py-0.5 text-[11px] font-mono tabular-nums rounded-md bg-[#131a26] text-slate-300 border border-[#232e42]">--:--:--</span>
+                <h1 class="text-lg font-bold tracking-tight text-white">CompSnipe UK</h1>
+                <span id="live-clock" class="px-2 py-0.5 text-[11px] font-mono tabular-nums rounded-md bg-[#131a2a] text-slate-300 border border-[#232f46]">--:--:--</span>
               </div>
-              <p class="text-xs text-slate-400">EV, Fractional Kelly Sizing &amp; 60m Snipe Alert Analyser</p>
+              <!-- Live Sync Status Badge -->
+              <div id="sync-status-badge" class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                <span>Checking data.json...</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Notification & Action Buttons -->
+        <!-- Action Buttons -->
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Browser Alerts Button + Status Pill -->
-          <button id="btn-enable-alerts" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-[#131a26] hover:bg-[#1a2333] border border-[#232e42] text-slate-200 transition-colors">
+          <!-- Refresh Feed Button -->
+          <button id="btn-refresh-feed" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition-colors">
+            <svg id="refresh-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+            <span>Refresh Feed</span>
+          </button>
+
+          <!-- Browser Alerts Permission -->
+          <button id="btn-enable-alerts" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#131a2a] hover:bg-[#1a2338] border border-[#232f46] text-slate-200 transition-colors">
             <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
             </svg>
-            <span>Browser Alerts</span>
-            <span id="alert-status-pill" class="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">In-App Only</span>
+            <span id="alert-status-pill" class="text-[11px] font-mono text-amber-300">In-App</span>
           </button>
 
           <!-- Audio Chime Toggle -->
-          <button id="btn-toggle-chime" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#131a26] hover:bg-[#1a2333] border border-[#232e42] text-slate-200 transition-colors" title="Toggle Web Audio API alert chime">
-            <span id="chime-icon-wrap" class="text-emerald-400">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
-            </span>
-            <span id="chime-label">Chime: ON</span>
+          <button id="btn-toggle-chime" type="button" class="p-2 rounded-xl bg-[#131a2a] hover:bg-[#1a2338] border border-[#232f46] text-emerald-400 transition-colors" title="Toggle Web Audio alert chime">
+            <svg id="chime-svg" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+            </svg>
           </button>
 
           <!-- Test Alert -->
@@ -146,15 +157,22 @@
             Test Alert
           </button>
 
-          <!-- Alerts History Drawer Button -->
-          <button id="btn-open-history" type="button" class="relative p-2 rounded-xl bg-[#131a26] hover:bg-[#1a2333] border border-[#232e42] text-slate-300 hover:text-white transition-colors" title="Alerts History">
+          <!-- Alerts History Drawer -->
+          <button id="btn-open-history" type="button" class="relative p-2 rounded-xl bg-[#131a2a] hover:bg-[#1a2338] border border-[#232f46] text-slate-300 hover:text-white transition-colors" title="Alerts History">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <span id="unread-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-mono font-bold flex items-center justify-center">0</span>
           </button>
 
-          <!-- Add Competition -->
+          <!-- Settings / Backup JSON -->
+          <button id="btn-open-backup" type="button" class="p-2 rounded-xl bg-[#131a2a] hover:bg-[#1a2338] border border-[#232f46] text-slate-300 hover:text-white transition-colors" title="Export / Import Settings & Overrides">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 7.5h-.75A2.25 2.25 0 004.5 9.75v7.5a2.25 2.25 0 002.25 2.25h7.5a2.25 2.25 0 002.25-2.25v-7.5a2.25 2.25 0 00-2.25-2.25h-.75m-6 3.75l3 3m0 0l3-3m-3 3V1.5m6 9h.75a2.25 2.25 0 012.25 2.25v7.5a2.25 2.25 0 01-2.25 2.25h-7.5a2.25 2.25 0 01-2.25-2.25v-.75" />
+            </svg>
+          </button>
+
+          <!-- + Add Competition -->
           <button id="btn-open-add" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors shadow-lg shadow-emerald-500/15">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -164,19 +182,19 @@
         </div>
       </div>
 
-      <!-- Row 2: Bankroll & Sizing Settings Strip -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-3 border-t border-[#232e42]/80">
+      <!-- Row 2: Persistent Bankroll & Sizing Settings Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-3 border-t border-[#232f46]/80">
         <!-- Bankroll -->
-        <div class="bg-[#131a26] border border-[#232e42] rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+        <div class="bg-[#131a2a] border border-[#232f46] rounded-xl px-3 py-2 flex items-center justify-between gap-2">
           <label for="cfg-bankroll" class="text-[11px] font-medium text-slate-400 whitespace-nowrap">Bankroll (£)</label>
-          <input id="cfg-bankroll" type="number" min="0" step="10" value="250"
-            class="w-20 bg-[#0b0f17] border border-[#232e42] rounded-lg px-2 py-1 text-xs font-mono tabular-nums font-semibold text-emerald-400 text-right focus:outline-none focus:border-emerald-500" />
+          <input id="cfg-bankroll" type="number" min="0" step="10" value="500"
+            class="w-20 bg-[#0b0f19] border border-[#232f46] rounded-lg px-2 py-1 text-xs font-mono tabular-nums font-semibold text-emerald-400 text-right focus:outline-none focus:border-emerald-500" />
         </div>
 
         <!-- Kelly Fraction -->
-        <div class="bg-[#131a26] border border-[#232e42] rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+        <div class="bg-[#131a2a] border border-[#232f46] rounded-xl px-3 py-2 flex items-center justify-between gap-2">
           <label for="cfg-kelly" class="text-[11px] font-medium text-slate-400 whitespace-nowrap">Kelly</label>
-          <select id="cfg-kelly" class="bg-[#0b0f17] border border-[#232e42] rounded-lg px-2 py-1 text-xs font-mono text-slate-200 focus:outline-none focus:border-emerald-500">
+          <select id="cfg-kelly" class="bg-[#0b0f19] border border-[#232f46] rounded-lg px-2 py-1 text-xs font-mono text-slate-200 focus:outline-none focus:border-emerald-500">
             <option value="0.125">1/8 (Safe)</option>
             <option value="0.25" selected>1/4 (Balanced)</option>
             <option value="0.5">1/2 (Aggr.)</option>
@@ -184,23 +202,23 @@
         </div>
 
         <!-- Max Stake Cap % -->
-        <div class="bg-[#131a26] border border-[#232e42] rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+        <div class="bg-[#131a2a] border border-[#232f46] rounded-xl px-3 py-2 flex items-center justify-between gap-2">
           <label for="cfg-max-cap" class="text-[11px] font-medium text-slate-400 whitespace-nowrap">Max Cap (%)</label>
           <input id="cfg-max-cap" type="number" min="0.5" max="100" step="0.5" value="5"
-            class="w-16 bg-[#0b0f17] border border-[#232e42] rounded-lg px-2 py-1 text-xs font-mono tabular-nums font-semibold text-slate-100 text-right focus:outline-none focus:border-emerald-500" />
+            class="w-16 bg-[#0b0f19] border border-[#232f46] rounded-lg px-2 py-1 text-xs font-mono tabular-nums font-semibold text-slate-100 text-right focus:outline-none focus:border-emerald-500" />
         </div>
 
         <!-- Postal Cost -->
-        <div class="bg-[#131a26] border border-[#232e42] rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+        <div class="bg-[#131a2a] border border-[#232f46] rounded-xl px-3 py-2 flex items-center justify-between gap-2">
           <label for="cfg-postal" class="text-[11px] font-medium text-slate-400 whitespace-nowrap">Postal (£)</label>
           <input id="cfg-postal" type="number" min="0.01" max="20" step="0.01" value="0.85"
-            class="w-16 bg-[#0b0f17] border border-[#232e42] rounded-lg px-2 py-1 text-xs font-mono tabular-nums font-semibold text-cyan-400 text-right focus:outline-none focus:border-cyan-500" />
+            class="w-16 bg-[#0b0f19] border border-[#232f46] rounded-lg px-2 py-1 text-xs font-mono tabular-nums font-semibold text-cyan-400 text-right focus:outline-none focus:border-cyan-500" />
         </div>
 
         <!-- Min Alert RTP % -->
-        <div class="col-span-2 sm:col-span-1 bg-[#131a26] border border-[#232e42] rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+        <div class="col-span-2 sm:col-span-1 bg-[#131a2a] border border-[#232f46] rounded-xl px-3 py-2 flex items-center justify-between gap-2">
           <label for="cfg-min-rtp" class="text-[11px] font-medium text-slate-400 whitespace-nowrap">Alert RTP</label>
-          <select id="cfg-min-rtp" class="bg-[#0b0f17] border border-[#232e42] rounded-lg px-2 py-1 text-xs font-mono text-indigo-300 focus:outline-none focus:border-indigo-500">
+          <select id="cfg-min-rtp" class="bg-[#0b0f19] border border-[#232f46] rounded-lg px-2 py-1 text-xs font-mono text-indigo-300 focus:outline-none focus:border-indigo-500">
             <option value="90">&ge; 90%</option>
             <option value="95">&ge; 95%</option>
             <option value="100" selected>&ge; 100%</option>
@@ -214,53 +232,51 @@
   <!-- Main Workspace -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Summary KPI Cards -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Summary Metrics">
-      <div class="bg-[#131a26] border border-[#232e42] rounded-2xl p-4">
-        <div class="text-xs font-medium text-slate-400">Tracked Comps</div>
-        <div id="kpi-tracked" class="mt-1 text-2xl sm:text-3xl font-mono tabular-nums font-bold text-white">0</div>
-        <div id="kpi-tracked-sub" class="mt-1 text-[11px] text-slate-500">0 total in dashboard</div>
+    <!-- Dashboard KPI Summary Bar -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Dashboard Summary">
+      <div class="bg-[#131a2a] border border-[#232f46] rounded-2xl p-4">
+        <div class="text-xs font-medium text-slate-400">Total Active Draws</div>
+        <div id="kpi-total" class="mt-1 text-2xl sm:text-3xl font-mono tabular-nums font-bold text-white">0</div>
+        <div id="kpi-total-sub" class="mt-1 text-[11px] text-slate-500">0 synced • 0 manual</div>
       </div>
 
-      <div class="bg-[#131a26] border border-[#232e42] rounded-2xl p-4">
-        <div class="text-xs font-medium text-slate-400">+EV Snipes Ready</div>
+      <div class="bg-[#131a2a] border border-[#232f46] rounded-2xl p-4">
+        <div class="text-xs font-medium text-slate-400">Positive EV Snipes</div>
         <div id="kpi-snipes" class="mt-1 text-2xl sm:text-3xl font-mono tabular-nums font-bold text-emerald-400">0</div>
-        <div class="mt-1 text-[11px] text-slate-500">Paid or Bundle RTP &ge; 100%</div>
+        <div class="mt-1 text-[11px] text-slate-500">Paid RTP &ge; 100%</div>
       </div>
 
-      <div class="bg-[#131a26] border border-[#232e42] rounded-2xl p-4">
+      <div class="bg-[#131a2a] border border-[#232f46] rounded-2xl p-4">
         <div class="text-xs font-medium text-slate-400">Closing &lt; 60m</div>
         <div id="kpi-closing" class="mt-1 text-2xl sm:text-3xl font-mono tabular-nums font-bold text-amber-400">0</div>
         <div class="mt-1 text-[11px] text-slate-500">Active snipe window</div>
       </div>
 
-      <div class="bg-[#131a26] border border-[#232e42] rounded-2xl p-4">
-        <div class="text-xs font-medium text-slate-400">Total Suggested Stake</div>
-        <div id="kpi-stake" class="mt-1 text-2xl sm:text-3xl font-mono tabular-nums font-bold text-cyan-400">£0.00</div>
-        <div id="kpi-stake-sub" class="mt-1 text-[11px] text-slate-500">0.0% of bankroll allocated</div>
+      <div class="bg-[#131a2a] border border-[#232f46] rounded-2xl p-4">
+        <div class="text-xs font-medium text-slate-400">Postal Arbitrage</div>
+        <div id="kpi-postal" class="mt-1 text-2xl sm:text-3xl font-mono tabular-nums font-bold text-cyan-400">0</div>
+        <div class="mt-1 text-[11px] text-slate-500">Ticket &gt; Postal &amp; RTP &ge; 100%</div>
       </div>
     </section>
 
-    <!-- Filter & Sort Toolbar -->
-    <section class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-[#131a26]/80 border border-[#232e42] rounded-2xl p-3 sm:p-4">
+    <!-- Filter & Sort Bar -->
+    <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-[#131a2a]/80 border border-[#232f46] rounded-2xl p-3 sm:p-4">
       <div id="filter-pills" class="flex flex-wrap items-center gap-1.5">
         <button data-filter="ALL" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-950 transition-colors">All</button>
-        <button data-filter="SNIPE" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-[#0b0f17] text-slate-400 hover:text-slate-200 border border-[#232e42] transition-colors">+EV Snipes</button>
-        <button data-filter="CLOSING" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-[#0b0f17] text-slate-400 hover:text-slate-200 border border-[#232e42] transition-colors">Closing &lt; 60m</button>
-        <button data-filter="POSTAL" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-[#0b0f17] text-slate-400 hover:text-slate-200 border border-[#232e42] transition-colors">Postal Arb</button>
+        <button data-filter="SNIPE" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-[#0b0f19] text-slate-400 hover:text-slate-200 border border-[#232f46] transition-colors">+EV Snipes</button>
+        <button data-filter="CLOSING" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-[#0b0f19] text-slate-400 hover:text-slate-200 border border-[#232f46] transition-colors">Closing &lt; 60m</button>
+        <button data-filter="POSTAL" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-[#0b0f19] text-slate-400 hover:text-slate-200 border border-[#232f46] transition-colors">Postal Arb</button>
+        <button data-filter="SYNCED" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-[#0b0f19] text-slate-400 hover:text-slate-200 border border-[#232f46] transition-colors">Synced Only</button>
+        <button data-filter="MANUAL" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-[#0b0f19] text-slate-400 hover:text-slate-200 border border-[#232f46] transition-colors">Manual Only</button>
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5">
-        <select id="sort-select" class="bg-[#0b0f17] border border-[#232e42] rounded-xl px-3 py-2 text-xs font-medium text-slate-200 focus:outline-none focus:border-emerald-500">
+        <select id="sort-select" class="bg-[#0b0f19] border border-[#232f46] rounded-xl px-3 py-2 text-xs font-medium text-slate-200 focus:outline-none focus:border-emerald-500">
           <option value="rtp_desc">Sort: Highest RTP %</option>
           <option value="closing_asc">Sort: Closing Soonest</option>
-          <option value="stake_desc">Sort: Highest Suggested Stake (£)</option>
+          <option value="ev_desc">Sort: Highest EV (£)</option>
           <option value="price_asc">Sort: Lowest Ticket Price</option>
         </select>
-
-        <button id="btn-reset-demo" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-[#0b0f17] hover:bg-[#1a2333] text-slate-400 hover:text-slate-200 border border-[#232e42] transition-colors">
-          Reset Demo Data
-        </button>
       </div>
     </section>
 
@@ -268,57 +284,57 @@
     <section id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></section>
 
     <!-- Empty State -->
-    <div id="empty-state" class="hidden text-center py-16 bg-[#131a26]/50 border border-dashed border-[#232e42] rounded-2xl">
+    <div id="empty-state" class="hidden text-center py-16 bg-[#131a2a]/50 border border-dashed border-[#232f46] rounded-2xl">
       <p class="text-sm font-medium text-slate-300">No competitions match this filter.</p>
-      <p class="text-xs text-slate-500 mt-1">Switch filter pills or add a new competition to start analysing.</p>
+      <p class="text-xs text-slate-500 mt-1">Switch filter pills, refresh the feed, or add a competition manually.</p>
     </div>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-[#232e42] py-5 mt-8">
+  <footer class="border-t border-[#232f46] py-5 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>CompSnipe UK — Fixed-Ticket EV, Fractional Kelly &amp; Postal Arbitrage Analyser.</p>
-      <p>All calculations run locally in your browser. Verify live ticket counts before purchasing.</p>
+      <p>CompSnipe UK — Live 7DP GitHub Sync, Fractional Kelly &amp; Postal Arbitrage Analyser.</p>
+      <p>Local settings &amp; overrides are stored in your browser. Verify live counts before purchasing.</p>
     </div>
   </footer>
 
   <!-- ========================================================= -->
-  <!-- MODAL 1: TICKET SIZING & DILUTION CALCULATOR              -->
+  <!-- MODAL 1: SIZE & DILUTION CALCULATOR                       -->
   <!-- ========================================================= -->
   <div id="sizing-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="bg-[#131a26] border border-[#232e42] rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl">
-      <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-4 bg-[#131a26] border-b border-[#232e42]">
+    <div class="bg-[#131a2a] border border-[#232f46] rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-4 bg-[#131a2a] border-b border-[#232f46]">
         <div>
-          <h2 class="text-base font-bold text-white">Ticket Sizing &amp; Dilution Calculator</h2>
+          <h2 class="text-base font-bold text-white">Size &amp; Dilution Calculator</h2>
           <p id="sm-subtitle" class="text-xs text-slate-400 mt-0.5"></p>
         </div>
-        <button id="btn-close-sizing" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1a2333]">
+        <button id="btn-close-sizing" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1a2338]">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
 
       <div class="p-5 space-y-5">
-        <!-- Top Highlight Strip: Pre-Buy vs Post-Buy vs Dilution Ceiling -->
+        <!-- Pre-Buy vs Post-Buy vs Dilution Ceiling -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="bg-[#0b0f17] border border-[#232e42] rounded-xl p-3">
+          <div class="bg-[#0b0f19] border border-[#232f46] rounded-xl p-3">
             <div class="text-[11px] text-slate-400">Pre-Buy Paid RTP</div>
             <div id="sm-pre-rtp" class="text-xl font-mono tabular-nums font-bold text-emerald-400 mt-0.5">0.0%</div>
           </div>
-          <div class="bg-[#0b0f17] border border-[#232e42] rounded-xl p-3">
+          <div class="bg-[#0b0f19] border border-[#232f46] rounded-xl p-3">
             <div class="text-[11px] text-slate-400">Post-Buy Diluted RTP</div>
             <div id="sm-post-rtp" class="text-xl font-mono tabular-nums font-bold text-cyan-400 mt-0.5">0.0%</div>
           </div>
-          <div class="bg-[#0b0f17] border border-[#232e42] rounded-xl p-3">
+          <div class="bg-[#0b0f19] border border-[#232f46] rounded-xl p-3">
             <div class="text-[11px] text-slate-400">100% Dilution Ceiling</div>
             <div id="sm-ceiling" class="text-xl font-mono tabular-nums font-bold text-amber-400 mt-0.5">0 tix</div>
             <div class="text-[10px] text-slate-500">Max buy before RTP &lt; 100%</div>
           </div>
         </div>
 
-        <!-- Step-by-Step Fractional Kelly Breakdown -->
-        <div class="bg-[#0b0f17] border border-[#232e42] rounded-xl p-4 space-y-2.5">
+        <!-- Fractional Kelly Math Breakdown -->
+        <div class="bg-[#0b0f19] border border-[#232f46] rounded-xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Fractional Kelly Math Breakdown</h3>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Fractional Kelly Math</h3>
             <span id="sm-kelly-tag" class="text-[11px] font-mono text-emerald-400">1/4 Kelly</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
@@ -343,62 +359,58 @@
               <span id="sm-cap-gbp" class="font-mono tabular-nums font-semibold text-slate-100">£0.00</span>
             </div>
             <div>
-              <span class="text-slate-500 block">Recommended Buy</span>
+              <span class="text-slate-500 block">Optimal Ticket Count</span>
               <span id="sm-rec-buy" class="font-mono tabular-nums font-bold text-emerald-400">0 tickets</span>
             </div>
           </div>
         </div>
 
-        <!-- Editable Bundle Deal Comparison Table -->
-        <div class="bg-[#0b0f17] border border-[#232e42] rounded-xl p-4 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Bundle Deal Comparison</h3>
-            <div class="flex items-center gap-2 text-xs">
-              <label class="text-slate-400">Qty:</label>
-              <input id="sm-bundle-qty" type="number" min="0" step="1" class="w-16 bg-[#131a26] border border-[#232e42] rounded-lg px-2 py-1 font-mono tabular-nums text-slate-100 text-right focus:outline-none focus:border-emerald-500" />
-              <label class="text-slate-400">Price (£):</label>
-              <input id="sm-bundle-price" type="number" min="0" step="0.01" class="w-20 bg-[#131a26] border border-[#232e42] rounded-lg px-2 py-1 font-mono tabular-nums text-slate-100 text-right focus:outline-none focus:border-emerald-500" />
-            </div>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs font-mono tabular-nums">
-              <thead>
-                <tr class="text-slate-500 border-b border-[#232e42]">
-                  <th class="pb-2 font-sans font-medium">Option</th>
-                  <th class="pb-2 font-sans font-medium">Eff. Price</th>
-                  <th class="pb-2 font-sans font-medium">Boosted RTP</th>
-                  <th class="pb-2 font-sans font-medium">Cap Check</th>
-                </tr>
-              </thead>
-              <tbody id="sm-bundle-tbody" class="divide-y divide-[#232e42]/60 text-slate-200"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Interactive Manual Ticket Override Slider -->
-        <div class="bg-[#0b0f17] border border-[#232e42] rounded-xl p-4 space-y-3">
+        <!-- Interactive 1-100 Manual Ticket Override Slider -->
+        <div class="bg-[#0b0f19] border border-[#232f46] rounded-xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Manual Ticket Override Simulator</h3>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Manual Ticket Override (1–100)</h3>
             <span id="sm-override-label" class="text-xs font-mono tabular-nums font-bold text-emerald-400">1 ticket</span>
           </div>
           <input id="sm-override-slider" type="range" min="1" max="100" value="1" class="snipe-slider w-full" />
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
-            <div class="bg-[#131a26] border border-[#232e42] rounded-lg p-2.5">
-              <span class="text-slate-500 block text-[11px]">Total Spend</span>
+            <div class="bg-[#131a2a] border border-[#232f46] rounded-lg p-2.5">
+              <span class="text-slate-500 block text-[11px]">Total Cost</span>
               <span id="sm-ov-spend" class="font-mono tabular-nums font-bold text-white">£0.00</span>
             </div>
-            <div class="bg-[#131a26] border border-[#232e42] rounded-lg p-2.5">
-              <span class="text-slate-500 block text-[11px]">Win Chance</span>
+            <div class="bg-[#131a2a] border border-[#232f46] rounded-lg p-2.5">
+              <span class="text-slate-500 block text-[11px]">Win Probability</span>
               <span id="sm-ov-win" class="font-mono tabular-nums font-bold text-cyan-400">0.000%</span>
             </div>
-            <div class="bg-[#131a26] border border-[#232e42] rounded-lg p-2.5">
-              <span class="text-slate-500 block text-[11px]">Diluted RTP</span>
+            <div class="bg-[#131a2a] border border-[#232f46] rounded-lg p-2.5">
+              <span class="text-slate-500 block text-[11px]">Post-Buy RTP</span>
               <span id="sm-ov-rtp" class="font-mono tabular-nums font-bold text-emerald-400">0.0%</span>
             </div>
-            <div class="bg-[#131a26] border border-[#232e42] rounded-lg p-2.5">
-              <span class="text-slate-500 block text-[11px]">Expected Profit</span>
+            <div class="bg-[#131a2a] border border-[#232f46] rounded-lg p-2.5">
+              <span class="text-slate-500 block text-[11px]">Expected Value</span>
               <span id="sm-ov-ev" class="font-mono tabular-nums font-bold text-emerald-400">+£0.00</span>
             </div>
+          </div>
+        </div>
+
+        <!-- Editable Bundle Comparison Table -->
+        <div class="bg-[#0b0f19] border border-[#232f46] rounded-xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Bundle Comparison (Self-Diluted)</h3>
+            <span class="text-[11px] text-slate-500">Edit bundle prices to test site promos</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs font-mono tabular-nums">
+              <thead>
+                <tr class="text-slate-500 border-b border-[#232f46]">
+                  <th class="pb-2 font-sans font-medium">Bundle Tier</th>
+                  <th class="pb-2 font-sans font-medium">Bundle Cost (£)</th>
+                  <th class="pb-2 font-sans font-medium">Unit Price</th>
+                  <th class="pb-2 font-sans font-medium">Post-Buy RTP</th>
+                  <th class="pb-2 font-sans font-medium">EV (£)</th>
+                </tr>
+              </thead>
+              <tbody id="sm-bundle-tbody" class="divide-y divide-[#232f46]/60 text-slate-200"></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -406,19 +418,59 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 2: ADD COMPETITION + SMART PASTE PARSER             -->
+  <!-- MODAL 2: QUICK OVERRIDE (CASH ALT / CLOSE TIME)           -->
+  <!-- ========================================================= -->
+  <div id="override-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#131a2a] border border-[#232f46] rounded-2xl w-full max-w-md shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#232f46]">
+        <div>
+          <h2 class="text-base font-bold text-white">Local Draw Override</h2>
+          <p id="ov-title" class="text-xs text-slate-400 mt-0.5 truncate max-w-xs"></p>
+        </div>
+        <button id="btn-close-override" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1a2338]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <form id="override-form" class="p-5 space-y-4">
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Fill in missing Cash Alternative or Close Time for scraped draws. Your overrides are saved locally and automatically preserved whenever <span class="font-mono text-emerald-400">data.json</span> refreshes.
+        </p>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Cash Alternative (£)</label>
+          <input id="ov-cash" type="number" min="0" step="1" required
+            class="w-full bg-[#0b0f19] border border-[#232f46] rounded-xl px-3 py-2 text-sm font-mono tabular-nums text-slate-100 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Closes At (Local Date &amp; Time)</label>
+          <input id="ov-closetime" type="datetime-local"
+            class="w-full bg-[#0b0f19] border border-[#232f46] rounded-xl px-3 py-2 text-sm font-mono text-slate-100 focus:outline-none focus:border-emerald-500" />
+          <p class="text-[11px] text-slate-500 mt-1">Leave blank if close time is unknown.</p>
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button id="btn-clear-override" type="button" class="text-xs text-rose-400 hover:text-rose-300">Reset Override</button>
+          <div class="flex gap-2">
+            <button id="btn-cancel-override" type="button" class="px-4 py-2 rounded-xl text-xs font-medium bg-[#1a2338] hover:bg-slate-700 text-slate-300">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950">Save Override</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: ADD COMPETITION + SMART PASTE PARSER             -->
   <!-- ========================================================= -->
   <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="bg-[#131a26] border border-[#232e42] rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-[#232e42]">
-        <h2 class="text-base font-bold text-white">Add Competition</h2>
-        <button id="btn-close-add" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1a2333]">
+    <div class="bg-[#131a2a] border border-[#232f46] rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#232f46]">
+        <h2 class="text-base font-bold text-white">Add Manual Competition</h2>
+        <button id="btn-close-add" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1a2338]">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
 
       <!-- Tabs -->
-      <div class="flex border-b border-[#232e42] px-5 pt-3 gap-5">
+      <div class="flex border-b border-[#232f46] px-5 pt-3 gap-5">
         <button id="tab-manual" type="button" class="pb-2.5 text-xs font-semibold border-b-2 border-emerald-400 text-emerald-400">Manual Form</button>
         <button id="tab-paste" type="button" class="pb-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200">Smart Paste Parser</button>
       </div>
@@ -428,19 +480,19 @@
         <div>
           <label class="block text-xs font-medium text-slate-400 mb-1">Competition Title</label>
           <input id="af-title" type="text" required placeholder="e.g. 2023 BMW M3 Touring (or £55,000 Cash)"
-            class="w-full bg-[#0b0f17] border border-[#232e42] rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500" />
+            class="w-full bg-[#0b0f19] border border-[#232f46] rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-400 mb-1">Site</label>
-            <input id="af-site" type="text" required placeholder="e.g. 7 Days Performance"
-              class="w-full bg-[#0b0f17] border border-[#232e42] rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500" />
+            <input id="af-site" type="text" required value="7 Days Performance"
+              class="w-full bg-[#0b0f19] border border-[#232f46] rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-400 mb-1">Closes In (Minutes)</label>
             <input id="af-mins" type="number" min="1" step="1" required value="55"
-              class="w-full bg-[#0b0f17] border border-[#232e42] rounded-xl px-3 py-2 text-sm font-mono tabular-nums text-slate-100 focus:outline-none focus:border-emerald-500" />
+              class="w-full bg-[#0b0f19] border border-[#232f46] rounded-xl px-3 py-2 text-sm font-mono tabular-nums text-slate-100 focus:outline-none focus:border-emerald-500" />
           </div>
         </div>
 
@@ -448,12 +500,12 @@
           <div>
             <label class="block text-xs font-medium text-slate-400 mb-1">Cash Alternative (£)</label>
             <input id="af-cash" type="number" min="1" step="1" required placeholder="45000"
-              class="w-full bg-[#0b0f17] border border-[#232e42] rounded-xl px-3 py-2 text-sm font-mono tabular-nums text-slate-100 focus:outline-none focus:border-emerald-500" />
+              class="w-full bg-[#0b0f19] border border-[#232f46] rounded-xl px-3 py-2 text-sm font-mono tabular-nums text-slate-100 focus:outline-none focus:border-emerald-500" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-400 mb-1">Ticket Price (£)</label>
             <input id="af-price" type="number" min="0.01" step="0.01" required placeholder="2.99"
-              class="w-full bg-[#0b0f17] border border-[#232e42] rounded-xl px-3 py-2 text-sm font-mono tabular-nums text-slate-100 focus:outline-none focus:border-emerald-500" />
+              class="w-full bg-[#0b0f19] border border-[#232f46] rounded-xl px-3 py-2 text-sm font-mono tabular-nums text-slate-100 focus:outline-none focus:border-emerald-500" />
           </div>
         </div>
 
@@ -461,42 +513,35 @@
           <div>
             <label class="block text-xs font-medium text-slate-400 mb-1">Current Sold</label>
             <input id="af-sold" type="number" min="0" step="1" required placeholder="11400"
-              class="w-full bg-[#0b0f17] border border-[#232e42] rounded-xl px-3 py-2 text-sm font-mono tabular-nums text-slate-100 focus:outline-none focus:border-emerald-500" />
+              class="w-full bg-[#0b0f19] border border-[#232f46] rounded-xl px-3 py-2 text-sm font-mono tabular-nums text-slate-100 focus:outline-none focus:border-emerald-500" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-400 mb-1">Max Tickets</label>
             <input id="af-max" type="number" min="1" step="1" required placeholder="25000"
-              class="w-full bg-[#0b0f17] border border-[#232e42] rounded-xl px-3 py-2 text-sm font-mono tabular-nums text-slate-100 focus:outline-none focus:border-emerald-500" />
+              class="w-full bg-[#0b0f19] border border-[#232f46] rounded-xl px-3 py-2 text-sm font-mono tabular-nums text-slate-100 focus:outline-none focus:border-emerald-500" />
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 pt-1 border-t border-[#232e42]">
-          <div>
-            <label class="block text-xs font-medium text-slate-400 mb-1">Bundle Qty <span class="text-slate-500">(optional)</span></label>
-            <input id="af-bqty" type="number" min="0" step="1" placeholder="e.g. 10"
-              class="w-full bg-[#0b0f17] border border-[#232e42] rounded-xl px-3 py-2 text-sm font-mono tabular-nums text-slate-100 focus:outline-none focus:border-emerald-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-400 mb-1">Bundle Price (£)</label>
-            <input id="af-bprice" type="number" min="0" step="0.01" placeholder="e.g. 24.00"
-              class="w-full bg-[#0b0f17] border border-[#232e42] rounded-xl px-3 py-2 text-sm font-mono tabular-nums text-slate-100 focus:outline-none focus:border-emerald-500" />
-          </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Competition URL <span class="text-slate-500">(optional)</span></label>
+          <input id="af-url" type="url" placeholder="https://7daysperformance.co.uk/product/..."
+            class="w-full bg-[#0b0f19] border border-[#232f46] rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500" />
         </div>
 
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" id="btn-cancel-add" class="px-4 py-2 rounded-xl text-xs font-medium bg-[#1a2333] hover:bg-slate-700 text-slate-300">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950">Add Competition</button>
+          <button type="button" id="btn-cancel-add" class="px-4 py-2 rounded-xl text-xs font-medium bg-[#1a2338] hover:bg-slate-700 text-slate-300">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950">Add Manual Draw</button>
         </div>
       </form>
 
       <!-- Smart Paste Panel -->
       <div id="paste-panel" class="hidden p-5 space-y-4">
         <p class="text-xs text-slate-400 leading-relaxed">
-          Paste raw text copied from a UK competition page. CompSnipe will extract the title, site, cash alternative, ticket price, and tickets sold/max automatically.
+          Paste raw text copied from a 7 Days Performance or UK competition page to auto-fill the form. Manual draws are preserved across <span class="font-mono text-emerald-400">data.json</span> refreshes.
         </p>
         <textarea id="paste-input" rows="5"
-          placeholder="2023 BMW M3 | 7 Days Performance | £55,000 Cash Alternative | £2.99 per ticket | 12,450 / 25,000 sold | Closes in 45 mins"
-          class="w-full bg-[#0b0f17] border border-[#232e42] rounded-xl p-3 text-xs font-mono text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500"></textarea>
+          placeholder="2023 BMW M3 Touring | 7 Days Performance | £55,000 Cash Alternative | £2.99 per ticket | 12,450 / 25,000 sold | Closes in 45 mins"
+          class="w-full bg-[#0b0f19] border border-[#232f46] rounded-xl p-3 text-xs font-mono text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500"></textarea>
         <div class="flex items-center justify-between">
           <button id="btn-sample-paste" type="button" class="text-xs text-cyan-400 hover:text-cyan-300 underline underline-offset-2">Insert sample text</button>
           <button id="btn-run-parse" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950">Parse &amp; Fill Form</button>
@@ -506,18 +551,54 @@
   </div>
 
   <!-- ========================================================= -->
+  <!-- MODAL 4: EXPORT / IMPORT JSON SETTINGS BACKUP             -->
+  <!-- ========================================================= -->
+  <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#131a2a] border border-[#232f46] rounded-2xl w-full max-w-lg shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#232f46]">
+        <div>
+          <h2 class="text-base font-bold text-white">Backup &amp; Sync Settings (JSON)</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Transfer bankroll, overrides &amp; manual draws between PC and phone</p>
+        </div>
+        <button id="btn-close-backup" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1a2338]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-export-copy" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30">
+            Copy Backup JSON
+          </button>
+          <button id="btn-export-download" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#1a2338] hover:bg-slate-700 text-slate-200 border border-[#232f46]">
+            Download .json File
+          </button>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Paste Backup JSON to Restore</label>
+          <textarea id="backup-textarea" rows="5" placeholder='{"cfg": {...}, "manualComps": [...], "overrides": {...}}'
+            class="w-full bg-[#0b0f19] border border-[#232f46] rounded-xl p-3 text-xs font-mono text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500"></textarea>
+        </div>
+        <div id="backup-msg" class="hidden text-xs font-mono px-3 py-2 rounded-lg"></div>
+        <div class="flex justify-end gap-2">
+          <button id="btn-import-json" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950">Import &amp; Restore</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
   <!-- SLIDE-OVER DRAWER: ALERTS HISTORY                         -->
   <!-- ========================================================= -->
   <div id="history-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/70 backdrop-blur-sm">
-    <div class="w-full max-w-md bg-[#131a26] border-l border-[#232e42] h-full flex flex-col shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-[#232e42]">
+    <div class="w-full max-w-md bg-[#131a2a] border-l border-[#232f46] h-full flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#232f46]">
         <div>
           <h2 class="text-base font-bold text-white">Snipe Alerts History</h2>
           <p class="text-xs text-slate-400">60-minute countdown triggers &amp; test alerts</p>
         </div>
         <div class="flex items-center gap-2">
           <button id="btn-clear-history" type="button" class="text-xs text-slate-400 hover:text-rose-400 px-2 py-1 rounded-lg hover:bg-rose-500/10">Clear</button>
-          <button id="btn-close-history" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1a2333]">
+          <button id="btn-close-history" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1a2338]">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
         </div>
@@ -533,13 +614,16 @@
     (function () {
       'use strict';
 
-      const STORAGE_COMPS = 'compsnipe_v2_comps';
-      const STORAGE_CFG = 'compsnipe_v2_cfg';
-      const STORAGE_HISTORY = 'compsnipe_v2_history';
+      // Storage Keys
+      const KEY_CFG = 'compsnipe_v3_cfg';
+      const KEY_MANUAL = 'compsnipe_v3_manual';
+      const KEY_OVERRIDES = 'compsnipe_v3_overrides';
+      const KEY_HISTORY = 'compsnipe_v3_history';
+      const KEY_ALERTED = 'compsnipe_v3_alerted';
 
-      // Default Settings
+      // Persistent User Settings
       let cfg = {
-        bankroll: 250,
+        bankroll: 500,
         kellyFraction: 0.25,
         maxCapPct: 5,
         postalCost: 0.85,
@@ -547,108 +631,302 @@
         chimeEnabled: true,
       };
 
-      let competitions = [];
+      // Data State
+      let syncedComps = [];     // Populated from data.json (or demo fallback)
+      let manualComps = [];     // Populated by user via Add / Smart Paste
+      let overrides = {};       // Keyed by comp.url || comp.id: { cashAlternative, closingTime, tracked }
+      let alertedIds = {};      // Tracked alerts already fired
       let alertHistory = [];
       let unreadAlerts = 0;
+
+      let syncMode = 'demo';    // 'live' | 'demo'
+      let syncMeta = { source: '7 Days Performance', updatedAt: null, count: 0 };
+
       let activeFilter = 'ALL';
       let sortBy = 'rtp_desc';
-      const simSoldMap = {}; // In-memory Simulate Close slider overrides
-      let activeSizingCompId = null;
+      const simSoldMap = {};    // In-memory Simulate Close slider overrides
+      let activeSizingKey = null;
+      let activeOverrideKey = null;
+      let modalBundles = [];    // Editable bundle tiers in Size & Dilution Modal
 
-      // Build 6 realistic UK demo competitions with closing times relative to now
+      // --- Demo Fallback Data (Used when data.json is not found) ---
       function buildDemoCompetitions() {
         const now = Date.now();
         const MIN = 60 * 1000;
         const HR = 60 * MIN;
         return [
           {
-            id: 'demo-rs3',
+            id: '7dp-demo-1',
+            site: '7 Days Performance',
             title: '2023 Audi RS3 Saloon (or £45,000 Cash)',
-            site: '7 Days Performance',
-            cashAlt: 45000,
+            url: 'https://7daysperformance.co.uk/competitions/',
             ticketPrice: 2.99,
+            ticketsSold: 11400,
             maxTickets: 25000,
-            sold: 11400,
-            closeTime: now + 47 * MIN,
-            bundleQty: 10,
-            bundlePrice: 24.0,
-            tracked: true,
-            alerted: false,
+            cashAlternative: 45000,
+            closingTime: new Date(now + 47 * MIN).toISOString(),
+            origin: 'synced',
           },
           {
-            id: 'demo-rolex',
-            title: 'Rolex Submariner Date (or £10,500 Cash)',
-            site: 'Rev Comps',
-            cashAlt: 10500,
-            ticketPrice: 4.99,
-            maxTickets: 3000,
-            sold: 1920,
-            closeTime: now + 59 * MIN + 15 * 1000,
-            bundleQty: 5,
-            bundlePrice: 20.0,
-            tracked: true,
-            alerted: false,
-          },
-          {
-            id: 'demo-cash25k',
-            title: '£25,000 Tax-Free Cash',
+            id: '7dp-demo-2',
             site: '7 Days Performance',
-            cashAlt: 25000,
-            ticketPrice: 0.99,
-            maxTickets: 35000,
-            sold: 31200,
-            closeTime: now + 2 * HR + 15 * MIN,
-            bundleQty: 0,
-            bundlePrice: 0,
-            tracked: false,
-            alerted: false,
-          },
-          {
-            id: 'demo-911',
-            title: 'Porsche 911 Carrera S (or £75,000 Cash)',
-            site: 'Dream Car Giveaways',
-            cashAlt: 75000,
-            ticketPrice: 9.99,
-            maxTickets: 9999,
-            sold: 6400,
-            closeTime: now + 6 * HR + 30 * MIN,
-            bundleQty: 3,
-            bundlePrice: 25.0,
-            tracked: true,
-            alerted: false,
-          },
-          {
-            id: 'demo-camper',
             title: '2024 VW Transporter Camper (or £42,000 Cash)',
-            site: '7 Days Performance',
-            cashAlt: 42000,
+            url: 'https://7daysperformance.co.uk/competitions/',
             ticketPrice: 1.99,
+            ticketsSold: 18500,
             maxTickets: 30000,
-            sold: 18500,
-            closeTime: now + 38 * MIN,
-            bundleQty: 10,
-            bundlePrice: 17.5,
-            tracked: true,
-            alerted: false,
+            cashAlternative: 42000,
+            closingTime: new Date(now + 38 * MIN).toISOString(),
+            origin: 'synced',
           },
           {
-            id: 'demo-tech',
+            id: '7dp-demo-3',
+            site: '7 Days Performance',
+            title: 'Rolex Submariner Date (or £10,500 Cash)',
+            url: 'https://7daysperformance.co.uk/competitions/',
+            ticketPrice: 4.99,
+            ticketsSold: 1920,
+            maxTickets: 3000,
+            cashAlternative: 10500,
+            closingTime: new Date(now + 58 * MIN).toISOString(),
+            origin: 'synced',
+          },
+          {
+            id: '7dp-demo-4',
+            site: '7 Days Performance',
+            title: '£25,000 Tax-Free Cash',
+            url: 'https://7daysperformance.co.uk/competitions/',
+            ticketPrice: 0.99,
+            ticketsSold: 31200,
+            maxTickets: 35000,
+            cashAlternative: 25000,
+            closingTime: new Date(now + 2 * HR + 15 * MIN).toISOString(),
+            origin: 'synced',
+          },
+          {
+            id: '7dp-demo-5',
+            site: '7 Days Performance',
+            title: 'Porsche 911 Carrera S (Low Odds)',
+            url: 'https://7daysperformance.co.uk/competitions/',
+            ticketPrice: 9.99,
+            ticketsSold: 6400,
+            maxTickets: 9999,
+            cashAlternative: 0, // Demonstrates missing cash alt quick-override UX
+            closingTime: null,  // Demonstrates missing close time quick-override UX
+            origin: 'synced',
+          },
+          {
+            id: '7dp-demo-6',
+            site: '7 Days Performance',
             title: '£5,000 Instant Win Tech Bundle',
-            site: 'Elite Competitions',
-            cashAlt: 5000,
+            url: 'https://7daysperformance.co.uk/competitions/',
             ticketPrice: 1.49,
+            ticketsSold: 3600,
             maxTickets: 5000,
-            sold: 3600,
-            closeTime: now + 28 * HR,
-            bundleQty: 10,
-            bundlePrice: 12.0,
-            tracked: false,
-            alerted: false,
+            cashAlternative: 5000,
+            closingTime: new Date(now + 18 * HR).toISOString(),
+            origin: 'synced',
           },
         ];
       }
 
-      // --- Web Audio API Synthesizer Chime (Zero external files) ---
+      // Unique stable key for overrides (prefer URL for scraped draws, fallback to id)
+      function getCompKey(comp) {
+        return comp.url && comp.url !== 'https://7daysperformance.co.uk/competitions/'
+          ? comp.url
+          : comp.id;
+      }
+
+      // Merge synced + manual competitions with local overrides
+      function getAllCompetitions() {
+        const combined = [...syncedComps, ...manualComps];
+        return combined.map((raw) => {
+          const key = getCompKey(raw);
+          const ov = overrides[key] || {};
+          const cashAlt = ov.cashAlternative !== undefined ? ov.cashAlternative : (Number(raw.cashAlternative) || 0);
+          const closeIso = ov.closingTime !== undefined ? ov.closingTime : raw.closingTime;
+          const closeMs = closeIso ? new Date(closeIso).getTime() : null;
+          const tracked = ov.tracked !== undefined ? ov.tracked : (raw.origin === 'manual' ? true : true);
+
+          return {
+            ...raw,
+            key,
+            cashAlternative: cashAlt,
+            closingTime: closeIso,
+            closeMs: Number.isFinite(closeMs) ? closeMs : null,
+            tracked,
+            hasOverride: ov.cashAlternative !== undefined || ov.closingTime !== undefined,
+          };
+        });
+      }
+
+      // --- Automatic & Manual `data.json` Fetch ---
+      async function fetchDataJson(isManualClick = false) {
+        const icon = document.getElementById('refresh-icon');
+        icon.classList.add('animate-spin');
+
+        try {
+          const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const payload = await res.json();
+
+          if (!payload || !Array.isArray(payload.competitions)) {
+            throw new Error('Invalid data.json schema');
+          }
+
+          syncedComps = payload.competitions.map((item, idx) => ({
+            id: item.id || `7dp-${idx + 1}`,
+            site: item.site || payload.source || '7 Days Performance',
+            title: item.title || 'Untitled Competition',
+            url: item.url || '',
+            ticketPrice: Number(item.ticketPrice) || 0,
+            ticketsSold: Math.max(0, Number(item.ticketsSold) || 0),
+            maxTickets: Math.max(1, Number(item.maxTickets) || 1),
+            cashAlternative: Number(item.cashAlternative) || 0,
+            closingTime: item.closingTime || null,
+            lastUpdated: item.lastUpdated || payload.updatedAt || null,
+            origin: 'synced',
+          }));
+
+          syncMode = 'live';
+          syncMeta = {
+            source: payload.source || '7 Days Performance',
+            updatedAt: payload.updatedAt || new Date().toISOString(),
+            count: syncedComps.length,
+          };
+          updateSyncBadge();
+          if (isManualClick) {
+            showToast('Feed Refreshed', `Loaded ${syncedComps.length} live draws from ${syncMeta.source}.`, 'emerald');
+          }
+        } catch (err) {
+          // Graceful fallback to Demo Mode when data.json is absent (e.g., local preview)
+          if (syncedComps.length === 0) {
+            syncedComps = buildDemoCompetitions();
+          }
+          syncMode = 'demo';
+          updateSyncBadge();
+          if (isManualClick) {
+            showToast('Demo Mode Active', 'data.json was not found on this host. Showing built-in 7DP demo draws.', 'amber');
+          }
+        } finally {
+          icon.classList.remove('animate-spin');
+          renderCards();
+        }
+      }
+
+      function updateSyncBadge() {
+        const badge = document.getElementById('sync-status-badge');
+        if (syncMode === 'live') {
+          const dt = syncMeta.updatedAt ? new Date(syncMeta.updatedAt) : new Date();
+          const hhmm = dt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+          badge.className = 'mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Synced: ${escapeHtml(syncMeta.source)} (${syncMeta.count} draws • Updated ${hhmm})</span>`;
+        } else {
+          badge.className = 'mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30';
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Demo Mode (data.json not found)</span>`;
+        }
+      }
+
+      // --- Core Math: EV, Fractional Kelly, Dilution & Postal Arb ---
+      function analyzeComp(comp, overrideSold = null) {
+        const sold = Math.max(0, overrideSold !== null ? overrideSold : comp.ticketsSold);
+        const effSold = Math.max(1, sold);
+        const max = Math.max(effSold, comp.maxTickets || 1);
+        const cash = Math.max(0, Number(comp.cashAlternative) || 0);
+        const price = Math.max(0.01, Number(comp.ticketPrice) || 0.01);
+        const postal = Math.max(0.01, Number(cfg.postalCost) || 0.85);
+        const bankroll = Math.max(0, Number(cfg.bankroll) || 0);
+        const maxCapGbp = bankroll * (Math.max(0, Number(cfg.maxCapPct) || 0) / 100);
+
+        const pctSold = (sold / max) * 100;
+        const hasCash = cash > 0;
+        const paidRtp = hasCash ? (cash / (effSold * price)) * 100 : 0;
+        const postalRtp = hasCash ? (cash / (effSold * postal)) * 100 : 0;
+        const isPostalArb = hasCash && price > postal && postalRtp >= 100;
+
+        // Dilution Ceiling: max N where cash / ((sold + N) * price) >= 1
+        const dilutionCeiling = hasCash ? Math.max(0, Math.floor(cash / price) - sold) : 0;
+
+        // Fractional Kelly Sizing
+        const pSingle = 1 / (sold + 1);
+        const netOddsB = Math.max(0.0001, cash / price - 1);
+        const evPerPound = hasCash ? (pSingle * cash) / price - 1 : -1;
+        const fullKellyPct = evPerPound > 0 ? (evPerPound / netOddsB) * 100 : 0;
+        const fracKellyPct = fullKellyPct * cfg.kellyFraction;
+        const kellyStakeGbp = bankroll * (fracKellyPct / 100);
+        const cappedStakeGbp = Math.min(kellyStakeGbp, maxCapGbp);
+
+        const remainingTix = Math.max(0, max - sold);
+        let recTickets = evPerPound > 0 && bankroll > 0 ? Math.floor(cappedStakeGbp / price) : 0;
+        if (evPerPound > 0 && bankroll >= price && maxCapGbp >= price && recTickets === 0 && dilutionCeiling >= 1) {
+          recTickets = 1;
+        }
+        recTickets = Math.min(recTickets, dilutionCeiling, remainingTix);
+
+        const finalSpend = recTickets * price;
+        const postSold = sold + recTickets;
+        const winChancePct = recTickets > 0 ? (recTickets / postSold) * 100 : 0;
+        const postBuyDilutedRtp =
+          recTickets > 0 && finalSpend > 0 ? ((recTickets / postSold) * cash / finalSpend) * 100 : paidRtp;
+        const expectedProfit = recTickets > 0 ? (recTickets / postSold) * cash - finalSpend : 0;
+
+        // Verdict
+        let verdict = 'SKIP (-EV)';
+        let verdictClass = 'bg-rose-500/15 text-rose-400 border-rose-500/30';
+        let ticketPillText = '0 tix (-EV • Flat fun stake only)';
+
+        if (!hasCash) {
+          verdict = 'NEEDS CASH ALT';
+          verdictClass = 'bg-slate-500/15 text-slate-300 border-slate-500/30';
+          ticketPillText = 'Set Cash Alt to calculate';
+        } else if (paidRtp >= 100) {
+          verdict = 'SNIPE (+EV)';
+          verdictClass = 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+          ticketPillText =
+            recTickets > 0
+              ? `Buy ${recTickets} ticket${recTickets > 1 ? 's' : ''} (${fmtGBP(finalSpend)})`
+              : '0 tix (Cap / Dilution limit)';
+        } else if (isPostalArb) {
+          verdict = 'POSTAL ARB';
+          verdictClass = 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+          ticketPillText = `Postal Entry (${fmtGBP(postal)})`;
+        } else if (paidRtp >= 85 && pctSold < 80) {
+          verdict = 'WATCH';
+          verdictClass = 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+          ticketPillText = '0 tix (Watch for undersold close)';
+        }
+
+        const msLeft = comp.closeMs ? comp.closeMs - Date.now() : null;
+        const isClosingSoon = msLeft !== null && msLeft > 0 && msLeft <= 60 * 60 * 1000;
+
+        return {
+          sold,
+          max,
+          pctSold,
+          hasCash,
+          paidRtp,
+          postalRtp,
+          isPostalArb,
+          dilutionCeiling,
+          evPerPound,
+          netOddsB,
+          fullKellyPct,
+          fracKellyPct,
+          maxCapGbp,
+          recTickets,
+          finalSpend,
+          winChancePct,
+          postBuyDilutedRtp,
+          expectedProfit,
+          verdict,
+          verdictClass,
+          ticketPillText,
+          msLeft,
+          isClosingSoon,
+        };
+      }
+
+      // --- Web Audio API Synthesizer Chime ---
       function playAlertChime() {
         if (!cfg.chimeEnabled) return;
         try {
@@ -656,8 +934,6 @@
           if (!AudioCtx) return;
           const ctx = new AudioCtx();
           const now = ctx.currentTime;
-
-          // Dual-tone crisp notification chime (E5 -> A5)
           [659.25, 880].forEach((freq, idx) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
@@ -671,12 +947,10 @@
             osc.start(now + idx * 0.14);
             osc.stop(now + idx * 0.14 + 0.38);
           });
-        } catch (err) {
-          console.warn('Audio chime unavailable:', err);
-        }
+        } catch (e) {}
       }
 
-      // --- Formatting Helpers ---
+      // --- Formatting & Helpers ---
       function fmtGBP(val, dec = 2) {
         const num = Number(val) || 0;
         const sign = num < 0 ? '-' : '';
@@ -687,6 +961,7 @@
       }
 
       function fmtCountdown(msLeft) {
+        if (msLeft === null) return 'No close time';
         if (msLeft <= 0) return 'CLOSED';
         const totalSec = Math.floor(msLeft / 1000);
         const days = Math.floor(totalSec / 86400);
@@ -701,238 +976,58 @@
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
-      // --- Core Math: EV, Fractional Kelly, Dilution & Bundle Engine ---
-      function analyzeComp(comp, overrideSold = null) {
-        const sold = Math.max(0, overrideSold !== null ? overrideSold : comp.sold);
-        const effectiveSold = Math.max(1, sold); // Guard against 0 sold division
-        const max = Math.max(effectiveSold, comp.maxTickets || 1);
-        const cash = Math.max(0, Number(comp.cashAlt) || 0);
-        const price = Math.max(0.01, Number(comp.ticketPrice) || 0.01);
-        const postal = Math.max(0.01, Number(cfg.postalCost) || 0.85);
-        const bankroll = Math.max(0, Number(cfg.bankroll) || 0);
-        const maxCapGbp = bankroll * (Math.max(0, Number(cfg.maxCapPct) || 0) / 100);
-
-        const pctSold = (sold / max) * 100;
-        const paidRtp = (cash / (effectiveSold * price)) * 100;
-        const postalRtp = (cash / (effectiveSold * postal)) * 100;
-        const isPostalArb = postal < price && postalRtp >= 100;
-
-        // Bundle analysis
-        const hasBundle = comp.bundleQty > 0 && comp.bundlePrice > 0;
-        const bundleUnitPrice = hasBundle ? comp.bundlePrice / comp.bundleQty : price;
-        const bundleRtp = hasBundle ? (cash / (effectiveSold * bundleUnitPrice)) * 100 : 0;
-        const bestPaidRtp = Math.max(paidRtp, bundleRtp);
-
-        // Dilution Ceiling: max tickets N such that cash / ((sold + N) * price) >= 1
-        // => sold + N <= cash / price => N <= floor(cash / price) - sold
-        const dilutionCeiling = Math.max(0, Math.floor(cash / price) - sold);
-
-        // Fractional Kelly Calculation (for single ticket)
-        // p = 1 / (sold + 1), b = (cash / price) - 1, EV per £1 = (p * cash / price) - 1
-        const pSingle = 1 / (sold + 1);
-        const netOddsB = Math.max(0.0001, cash / price - 1);
-        const evPerPound = (pSingle * cash) / price - 1; // e.g. +0.25 for 125% RTP
-        const fullKellyPct = evPerPound > 0 ? (evPerPound / netOddsB) * 100 : 0;
-        const fracKellyPct = fullKellyPct * cfg.kellyFraction;
-        const kellyStakeGbp = bankroll * (fracKellyPct / 100);
-        const cappedStakeGbp = Math.min(kellyStakeGbp, maxCapGbp);
-
-        // Raw ticket count from Kelly, clamped by dilution ceiling & remaining tickets
-        const remainingTix = Math.max(0, max - sold);
-        let recTickets = evPerPound > 0 && bankroll > 0 ? Math.floor(cappedStakeGbp / price) : 0;
-        if (evPerPound > 0 && bankroll >= price && maxCapGbp >= price && recTickets === 0 && dilutionCeiling >= 1) {
-          // If +EV and bankroll/cap allows at least 1 ticket, suggest 1 ticket
-          recTickets = 1;
-        }
-        recTickets = Math.min(recTickets, dilutionCeiling, remainingTix);
-
-        // Check if stepping up to Bundle is better EV and within Max Bankroll Cap
-        let useBundle = false;
-        let finalQty = recTickets;
-        let finalSpend = recTickets * price;
-
-        if (hasBundle && bundleRtp >= 100 && comp.bundlePrice <= maxCapGbp && comp.bundleQty <= remainingTix) {
-          const bundleDilutedRtp = (cash / ((sold + comp.bundleQty) * bundleUnitPrice)) * 100;
-          if (bundleDilutedRtp >= 100 && (bundleUnitPrice < price || recTickets === 0)) {
-            useBundle = true;
-            finalQty = comp.bundleQty;
-            finalSpend = comp.bundlePrice;
-          }
-        }
-
-        // Post-Buy Metrics for final suggested action
-        const postSold = sold + finalQty;
-        const winChancePct = finalQty > 0 ? (finalQty / postSold) * 100 : 0;
-        const postBuyDilutedRtp =
-          finalQty > 0 && finalSpend > 0 ? ((finalQty / postSold) * cash / finalSpend) * 100 : paidRtp;
-        const expectedProfit = finalQty > 0 ? (finalQty / postSold) * cash - finalSpend : 0;
-
-        // Verdict & Suggested Action String
-        let verdict = 'SKIP (-EV)';
-        let verdictKey = 'SKIP';
-        let verdictClass = 'bg-rose-500/15 text-rose-400 border-rose-500/30';
-        let suggestedAction = '0 tickets — Negative EV';
-
-        if (bestPaidRtp >= 100) {
-          verdict = 'SNIPE (+EV)';
-          verdictKey = 'SNIPE';
-          verdictClass = 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
-          if (useBundle) {
-            suggestedAction = `Buy Bundle: ${comp.bundleQty} for ${fmtGBP(comp.bundlePrice)} (Better EV!)`;
-          } else if (finalQty > 0) {
-            suggestedAction = `Buy ${finalQty} ticket${finalQty > 1 ? 's' : ''} (${fmtGBP(finalSpend)})`;
-          } else {
-            suggestedAction = bankroll <= 0 ? 'Set Bankroll > £0 to size' : '0 tickets — Exceeds Cap / Ceiling';
-          }
-        } else if (isPostalArb) {
-          verdict = 'POSTAL ARB';
-          verdictKey = 'POSTAL';
-          verdictClass = 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
-          suggestedAction = `Send Postal Entry (${fmtGBP(postal)})`;
-        } else if (bestPaidRtp >= 85 && pctSold < 80) {
-          verdict = 'WATCH';
-          verdictKey = 'WATCH';
-          verdictClass = 'bg-amber-500/15 text-amber-300 border-amber-500/30';
-          suggestedAction = '0 tickets — Watch for undersold close';
-        }
-
-        const msLeft = comp.closeTime - Date.now();
-        const isClosingSoon = msLeft > 0 && msLeft <= 60 * 60 * 1000;
-
-        return {
-          sold,
-          max,
-          pctSold,
-          paidRtp,
-          postalRtp,
-          isPostalArb,
-          hasBundle,
-          bundleUnitPrice,
-          bundleRtp,
-          bestPaidRtp,
-          dilutionCeiling,
-          evPerPound,
-          netOddsB,
-          fullKellyPct,
-          fracKellyPct,
-          maxCapGbp,
-          useBundle,
-          finalQty,
-          finalSpend,
-          winChancePct,
-          postBuyDilutedRtp,
-          expectedProfit,
-          verdict,
-          verdictKey,
-          verdictClass,
-          suggestedAction,
-          msLeft,
-          isClosingSoon,
-        };
-      }
-
       // --- Persistence ---
-      function loadAll() {
+      function loadLocalState() {
         try {
-          const savedCfg = localStorage.getItem(STORAGE_CFG);
-          if (savedCfg) cfg = { ...cfg, ...JSON.parse(savedCfg) };
-
-          const savedComps = localStorage.getItem(STORAGE_COMPS);
-          if (savedComps) {
-            const parsed = JSON.parse(savedComps);
-            competitions = Array.isArray(parsed) && parsed.length > 0 ? parsed : buildDemoCompetitions();
-          } else {
-            competitions = buildDemoCompetitions();
-          }
-
-          const savedHist = localStorage.getItem(STORAGE_HISTORY);
-          if (savedHist) alertHistory = JSON.parse(savedHist) || [];
-        } catch (err) {
-          console.error('Storage load error:', err);
-          competitions = buildDemoCompetitions();
-        }
-      }
-
-      function saveCfg() {
-        try {
-          localStorage.setItem(STORAGE_CFG, JSON.stringify(cfg));
+          const sCfg = localStorage.getItem(KEY_CFG);
+          if (sCfg) cfg = { ...cfg, ...JSON.parse(sCfg) };
+          const sMan = localStorage.getItem(KEY_MANUAL);
+          if (sMan) manualComps = JSON.parse(sMan) || [];
+          const sOv = localStorage.getItem(KEY_OVERRIDES);
+          if (sOv) overrides = JSON.parse(sOv) || {};
+          const sHist = localStorage.getItem(KEY_HISTORY);
+          if (sHist) alertHistory = JSON.parse(sHist) || [];
+          const sAl = localStorage.getItem(KEY_ALERTED);
+          if (sAl) alertedIds = JSON.parse(sAl) || {};
         } catch (e) {}
       }
 
-      function saveComps() {
-        try {
-          localStorage.setItem(STORAGE_COMPS, JSON.stringify(competitions));
-        } catch (e) {}
-      }
+      function saveCfg() { try { localStorage.setItem(KEY_CFG, JSON.stringify(cfg)); } catch (e) {} }
+      function saveManual() { try { localStorage.setItem(KEY_MANUAL, JSON.stringify(manualComps)); } catch (e) {} }
+      function saveOverrides() { try { localStorage.setItem(KEY_OVERRIDES, JSON.stringify(overrides)); } catch (e) {} }
+      function saveHistory() { try { localStorage.setItem(KEY_HISTORY, JSON.stringify(alertHistory.slice(0, 40))); } catch (e) {} }
+      function saveAlerted() { try { localStorage.setItem(KEY_ALERTED, JSON.stringify(alertedIds)); } catch (e) {} }
 
-      function saveHistory() {
-        try {
-          localStorage.setItem(STORAGE_HISTORY, JSON.stringify(alertHistory.slice(0, 40)));
-        } catch (e) {}
-      }
-
-      // --- Notifications & Alert Engine ---
+      // --- Notifications & Toasts ---
       function updateNotificationStatusUI() {
         const pill = document.getElementById('alert-status-pill');
         if (!('Notification' in window)) {
-          pill.textContent = 'In-App Only';
-          pill.className = 'px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+          pill.textContent = 'In-App';
+          pill.className = 'text-[11px] font-mono text-amber-300';
           return;
         }
         if (Notification.permission === 'granted') {
-          pill.textContent = 'Alerts Active';
-          pill.className = 'px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+          pill.textContent = 'Active';
+          pill.className = 'text-[11px] font-mono text-emerald-400';
         } else if (Notification.permission === 'denied') {
           pill.textContent = 'Blocked';
-          pill.className = 'px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30';
+          pill.className = 'text-[11px] font-mono text-rose-400';
         } else {
-          pill.textContent = 'In-App Only';
-          pill.className = 'px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+          pill.textContent = 'Enable';
+          pill.className = 'text-[11px] font-mono text-amber-300';
         }
       }
 
-      function triggerSnipeAlert(comp, metrics, isTest = false) {
-        const timeStr = isTest ? '59:00' : fmtCountdown(metrics.msLeft);
-        const title = `${isTest ? '[TEST] ' : ''}Snipe Alert: ${comp.title}`;
-        const body = `${comp.site} • Closes in ${timeStr} • RTP ${metrics.bestPaidRtp.toFixed(1)}% • ${metrics.suggestedAction}`;
-
-        // 1. Native Browser Notification
-        if ('Notification' in window && Notification.permission === 'granted') {
-          try {
-            new Notification(title, { body });
-          } catch (e) {}
-        }
-
-        // 2. Web Audio Chime
-        playAlertChime();
-
-        // 3. Persistent Dismissible In-App Toast
-        showSnipeToast(title, body, comp.site, metrics.bestPaidRtp);
-
-        // 4. Log to History
-        alertHistory.unshift({
-          id: 'al-' + Date.now() + Math.random().toString(36).slice(2, 6),
-          timestamp: new Date().toLocaleTimeString('en-GB'),
-          title,
-          body,
-          rtp: metrics.bestPaidRtp.toFixed(1),
-        });
-        unreadAlerts++;
-        saveHistory();
-        renderHistoryDrawer();
-      }
-
-      function showSnipeToast(title, body, site, rtp) {
+      function showToast(title, body, tone = 'emerald') {
         const stack = document.getElementById('toast-stack');
+        const border = tone === 'amber' ? 'border-amber-500/50' : 'border-emerald-500/50';
+        const titleColor = tone === 'amber' ? 'text-amber-300' : 'text-emerald-400';
         const toast = document.createElement('div');
-        toast.className = 'pointer-events-auto bg-[#131a26] border border-emerald-500/50 rounded-2xl p-3.5 shadow-2xl shadow-black/60 flex items-start gap-3';
+        toast.className = `pointer-events-auto bg-[#131a2a] border ${border} rounded-2xl p-3.5 shadow-2xl shadow-black/60 flex items-start gap-3`;
         toast.innerHTML = `
-          <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5">
-            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" /></svg>
-          </div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-emerald-400 truncate">${escapeHtml(title)}</span>
+              <span class="text-xs font-bold ${titleColor} truncate">${escapeHtml(title)}</span>
               <button type="button" class="toast-dismiss text-slate-400 hover:text-white text-xs px-1">✕</button>
             </div>
             <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">${escapeHtml(body)}</p>
@@ -940,6 +1035,29 @@
         `;
         toast.querySelector('.toast-dismiss').addEventListener('click', () => toast.remove());
         stack.prepend(toast);
+      }
+
+      function triggerSnipeAlert(comp, metrics, isTest = false) {
+        const timeStr = isTest ? '59:00' : fmtCountdown(metrics.msLeft);
+        const title = `${isTest ? '[TEST] ' : ''}Snipe Alert: ${comp.title}`;
+        const body = `${comp.site} • Closes in ${timeStr} • RTP ${metrics.paidRtp.toFixed(1)}% • ${metrics.ticketPillText}`;
+
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try { new Notification(title, { body }); } catch (e) {}
+        }
+        playAlertChime();
+        showToast(title, body, 'emerald');
+
+        alertHistory.unshift({
+          id: 'al-' + Date.now(),
+          timestamp: new Date().toLocaleTimeString('en-GB'),
+          title,
+          body,
+          rtp: metrics.paidRtp.toFixed(1),
+        });
+        unreadAlerts++;
+        saveHistory();
+        renderHistoryDrawer();
       }
 
       function renderHistoryDrawer() {
@@ -950,69 +1068,67 @@
         } else {
           badge.classList.add('hidden');
         }
-
         const list = document.getElementById('history-list');
         if (alertHistory.length === 0) {
-          list.innerHTML = `<div class="text-center py-12 text-xs text-slate-500">No alerts triggered yet. Enable tracking on a competition or click "Test Alert".</div>`;
+          list.innerHTML = `<div class="text-center py-12 text-xs text-slate-500">No alerts triggered yet. Click "Test Alert" to preview.</div>`;
           return;
         }
         list.innerHTML = alertHistory
-          .map(
-            (h) => `
-          <div class="bg-[#0b0f17] border border-[#232e42] rounded-xl p-3 space-y-1">
-            <div class="flex items-center justify-between text-[11px] font-mono">
-              <span class="text-emerald-400 font-semibold">${escapeHtml(h.rtp)}% RTP</span>
-              <span class="text-slate-500">${escapeHtml(h.timestamp)}</span>
+          .map((h) => `
+            <div class="bg-[#0b0f19] border border-[#232f46] rounded-xl p-3 space-y-1">
+              <div class="flex items-center justify-between text-[11px] font-mono">
+                <span class="text-emerald-400 font-semibold">${escapeHtml(h.rtp)}% RTP</span>
+                <span class="text-slate-500">${escapeHtml(h.timestamp)}</span>
+              </div>
+              <div class="text-xs font-semibold text-white">${escapeHtml(h.title)}</div>
+              <div class="text-[11px] text-slate-400 leading-relaxed">${escapeHtml(h.body)}</div>
             </div>
-            <div class="text-xs font-semibold text-white">${escapeHtml(h.title)}</div>
-            <div class="text-[11px] text-slate-400 leading-relaxed">${escapeHtml(h.body)}</div>
-          </div>
-        `
-          )
+          `)
           .join('');
       }
 
-      // --- Render KPIs & Cards ---
-      function renderKPIs() {
-        let trackedCount = 0;
+      // --- Render KPIs & Competition Cards ---
+      function renderKPIs(allItems) {
         let snipeCount = 0;
         let closingCount = 0;
-        let totalStake = 0;
+        let postalCount = 0;
 
-        competitions.forEach((c) => {
-          const sold = simSoldMap[c.id] !== undefined ? simSoldMap[c.id] : c.sold;
-          const m = analyzeComp(c, sold);
-          if (c.tracked) trackedCount++;
-          if (m.bestPaidRtp >= 100) snipeCount++;
+        allItems.forEach(({ m }) => {
+          if (m.paidRtp >= 100) snipeCount++;
           if (m.isClosingSoon) closingCount++;
-          if (m.finalSpend > 0) totalStake += m.finalSpend;
+          if (m.isPostalArb) postalCount++;
         });
 
-        document.getElementById('kpi-tracked').textContent = String(trackedCount);
-        document.getElementById('kpi-tracked-sub').textContent = `${competitions.length} total in dashboard`;
+        document.getElementById('kpi-total').textContent = String(allItems.length);
+        document.getElementById('kpi-total-sub').textContent = `${syncedComps.length} synced • ${manualComps.length} manual`;
         document.getElementById('kpi-snipes').textContent = String(snipeCount);
         document.getElementById('kpi-closing').textContent = String(closingCount);
-        document.getElementById('kpi-stake').textContent = fmtGBP(totalStake, 2);
-        const pctAlloc = cfg.bankroll > 0 ? (totalStake / cfg.bankroll) * 100 : 0;
-        document.getElementById('kpi-stake-sub').textContent = `${pctAlloc.toFixed(1)}% of bankroll allocated`;
+        document.getElementById('kpi-postal').textContent = String(postalCount);
       }
 
       function renderCards() {
-        renderKPIs();
-
-        let items = competitions.map((c) => {
-          const sold = simSoldMap[c.id] !== undefined ? simSoldMap[c.id] : c.sold;
+        const all = getAllCompetitions().map((c) => {
+          const sold = simSoldMap[c.key] !== undefined ? simSoldMap[c.key] : c.ticketsSold;
           return { c, m: analyzeComp(c, sold) };
         });
 
-        if (activeFilter === 'SNIPE') items = items.filter((x) => x.m.bestPaidRtp >= 100);
+        renderKPIs(all);
+
+        let items = all;
+        if (activeFilter === 'SNIPE') items = items.filter((x) => x.m.paidRtp >= 100);
         else if (activeFilter === 'CLOSING') items = items.filter((x) => x.m.isClosingSoon);
         else if (activeFilter === 'POSTAL') items = items.filter((x) => x.m.isPostalArb);
+        else if (activeFilter === 'SYNCED') items = items.filter((x) => x.c.origin === 'synced');
+        else if (activeFilter === 'MANUAL') items = items.filter((x) => x.c.origin === 'manual');
 
         items.sort((a, b) => {
-          if (sortBy === 'rtp_desc') return b.m.bestPaidRtp - a.m.bestPaidRtp;
-          if (sortBy === 'closing_asc') return a.c.closeTime - b.c.closeTime;
-          if (sortBy === 'stake_desc') return b.m.finalSpend - a.m.finalSpend;
+          if (sortBy === 'rtp_desc') return b.m.paidRtp - a.m.paidRtp;
+          if (sortBy === 'closing_asc') {
+            const ta = a.c.closeMs || Number.MAX_SAFE_INTEGER;
+            const tb = b.c.closeMs || Number.MAX_SAFE_INTEGER;
+            return ta - tb;
+          }
+          if (sortBy === 'ev_desc') return b.m.expectedProfit - a.m.expectedProfit;
           if (sortBy === 'price_asc') return a.c.ticketPrice - b.c.ticketPrice;
           return 0;
         });
@@ -1030,65 +1146,80 @@
       }
 
       function buildCardHTML(c, m) {
-        const paidRtpColor = m.paidRtp >= 100 ? 'text-emerald-400' : m.paidRtp >= 85 ? 'text-amber-400' : 'text-rose-400';
+        const paidRtpColor = !m.hasCash ? 'text-slate-400' : m.paidRtp >= 100 ? 'text-emerald-400' : m.paidRtp >= 85 ? 'text-amber-400' : 'text-rose-400';
         const barColor = m.pctSold >= 90 ? 'bg-rose-500' : m.pctSold >= 70 ? 'bg-amber-400' : 'bg-emerald-400';
         const countdownClass = m.isClosingSoon
           ? 'bg-rose-500/15 text-rose-300 border-rose-500/40 animate-pulse'
-          : 'bg-[#0b0f17] text-slate-300 border-[#232e42]';
+          : 'bg-[#0b0f19] text-slate-300 border-[#232f46]';
+        const originBadge = c.origin === 'synced'
+          ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${syncMode === 'live' ? 'LIVE SYNC' : 'DEMO'}</span>`
+          : `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">MANUAL</span>`;
+        const isSimulated = simSoldMap[c.key] !== undefined && simSoldMap[c.key] !== c.ticketsSold;
+        const missingData = !m.hasCash || !c.closeMs;
+
+        const titleHtml = c.url
+          ? `<a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" class="text-sm sm:text-base font-bold text-white hover:text-emerald-400 transition-colors leading-snug inline-flex items-start gap-1"><span>${escapeHtml(c.title)}</span><svg class="w-3.5 h-3.5 mt-1 shrink-0 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg></a>`
+          : `<h3 class="text-sm sm:text-base font-bold text-white leading-snug">${escapeHtml(c.title)}</h3>`;
 
         return `
-          <article data-card-id="${escapeHtml(c.id)}" class="bg-[#131a26] border border-[#232e42] hover:border-slate-600 rounded-2xl p-4 flex flex-col justify-between gap-3.5 transition-colors">
-            <!-- Header: Site, Countdown, Track Bell & Delete -->
+          <article data-card-key="${escapeHtml(c.key)}" class="bg-[#131a2a] border border-[#232f46] hover:border-slate-600 rounded-2xl p-4 flex flex-col justify-between gap-3.5 transition-colors">
+            <!-- Header -->
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#1a2333] text-slate-300 border border-[#232e42]">${escapeHtml(c.site)}</span>
-                  <span data-countdown-id="${escapeHtml(c.id)}" class="px-2 py-0.5 rounded-md text-[11px] font-mono tabular-nums font-semibold border ${countdownClass}">${fmtCountdown(m.msLeft)}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#1a2338] text-slate-300 border border-[#232f46]">${escapeHtml(c.site)}</span>
+                  ${originBadge}
+                  <span data-countdown-key="${escapeHtml(c.key)}" class="px-2 py-0.5 rounded-md text-[11px] font-mono tabular-nums font-semibold border ${countdownClass}">${fmtCountdown(m.msLeft)}</span>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
-                  <button type="button" data-action="toggle-track" data-id="${escapeHtml(c.id)}" title="${c.tracked ? 'Tracking alerts ON' : 'Tracking alerts OFF'}"
-                    class="p-1.5 rounded-lg border transition-colors ${c.tracked ? 'bg-indigo-500/15 text-indigo-300 border-indigo-500/40' : 'bg-[#0b0f17] text-slate-500 border-[#232e42] hover:text-slate-300'}">
+                  <button type="button" data-action="toggle-track" data-key="${escapeHtml(c.key)}" title="${c.tracked ? '60m Alerts ON' : '60m Alerts OFF'}"
+                    class="p-1.5 rounded-lg border transition-colors ${c.tracked ? 'bg-indigo-500/15 text-indigo-300 border-indigo-500/40' : 'bg-[#0b0f19] text-slate-500 border-[#232f46] hover:text-slate-300'}">
                     <svg class="w-4 h-4" fill="${c.tracked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" /></svg>
                   </button>
-                  <button type="button" data-action="delete" data-id="${escapeHtml(c.id)}" title="Delete competition"
+                  <button type="button" data-action="open-override" data-key="${escapeHtml(c.key)}" title="Edit Cash Alt / Close Time"
+                    class="p-1.5 rounded-lg border transition-colors ${c.hasOverride ? 'bg-amber-500/15 text-amber-300 border-amber-500/40' : 'bg-[#0b0f19] text-slate-400 border-[#232f46] hover:text-white'}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" /></svg>
+                  </button>
+                  ${c.origin === 'manual' ? `
+                  <button type="button" data-action="delete" data-key="${escapeHtml(c.key)}" title="Delete manual draw"
                     class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-                  </button>
+                  </button>` : ''}
                 </div>
               </div>
 
-              <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${escapeHtml(c.title)}</h3>
+              ${titleHtml}
 
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="verdict-pill px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-bold border ${m.verdictClass}">${m.verdict}</span>
                 ${m.isPostalArb ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-mono font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">POSTAL ARB</span>` : ''}
-                ${m.hasBundle ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-mono text-slate-300 bg-[#0b0f17] border border-[#232e42]">Bundle: ${c.bundleQty} for ${fmtGBP(c.bundlePrice)}</span>` : ''}
+                ${missingData ? `<button type="button" data-action="open-override" data-key="${escapeHtml(c.key)}" class="px-2 py-0.5 rounded-lg text-[10px] font-mono font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30">+ Set Cash Alt / Close Time</button>` : ''}
               </div>
             </div>
 
             <!-- Progress Bar + Simulate Close Slider -->
-            <div class="space-y-2 bg-[#0b0f17]/70 border border-[#232e42] rounded-xl p-2.5">
+            <div class="space-y-2 bg-[#0b0f19]/75 border border-[#232f46] rounded-xl p-2.5">
               <div class="flex items-center justify-between text-[11px] font-mono tabular-nums">
                 <span class="text-slate-400"><strong class="sold-text text-slate-100">${m.sold.toLocaleString('en-GB')}</strong> / ${m.max.toLocaleString('en-GB')} sold</span>
                 <span class="pct-text font-semibold text-slate-200">${m.pctSold.toFixed(1)}%</span>
               </div>
-              <div class="w-full h-1.5 rounded-full bg-[#1a2333] overflow-hidden">
+              <div class="w-full h-1.5 rounded-full bg-[#1a2338] overflow-hidden">
                 <div class="bar-fill h-full rounded-full ${barColor}" style="width:${Math.min(100, m.pctSold).toFixed(1)}%"></div>
               </div>
               <div class="pt-0.5">
-                <div class="flex justify-between text-[10px] text-slate-500 mb-1">
+                <div class="flex justify-between items-center text-[10px] text-slate-500 mb-1">
                   <span>Simulate Close</span>
-                  <span class="font-mono">Max: ${m.max.toLocaleString('en-GB')}</span>
+                  ${isSimulated ? `<button type="button" data-action="reset-sim" data-key="${escapeHtml(c.key)}" class="text-cyan-400 hover:underline font-mono">Reset</button>` : `<span class="font-mono">Max: ${m.max.toLocaleString('en-GB')}</span>`}
                 </div>
-                <input type="range" class="snipe-slider w-full" data-sim-id="${escapeHtml(c.id)}" min="${c.sold}" max="${m.max}" value="${m.sold}" />
+                <input type="range" class="snipe-slider w-full" data-sim-key="${escapeHtml(c.key)}" min="${c.ticketsSold}" max="${m.max}" value="${m.sold}" />
               </div>
             </div>
 
-            <!-- Key Metrics Grid -->
-            <div class="grid grid-cols-2 gap-2 bg-[#0b0f17] border border-[#232e42] rounded-xl p-2.5 text-xs">
+            <!-- Metrics Grid -->
+            <div class="grid grid-cols-2 gap-2 bg-[#0b0f19] border border-[#232f46] rounded-xl p-2.5 text-xs">
               <div>
                 <span class="text-[10px] text-slate-500 block">Cash Alt / Ticket</span>
-                <span class="font-mono tabular-nums font-semibold text-slate-100">${fmtGBP(c.cashAlt, 0)} / ${fmtGBP(c.ticketPrice, 2)}</span>
+                <span class="font-mono tabular-nums font-semibold text-slate-100">${m.hasCash ? fmtGBP(c.cashAlternative, 0) : '—'} / ${fmtGBP(c.ticketPrice, 2)}</span>
               </div>
               <div>
                 <span class="text-[10px] text-slate-500 block">Current Odds</span>
@@ -1096,35 +1227,30 @@
               </div>
               <div>
                 <span class="text-[10px] text-slate-500 block">Paid RTP %</span>
-                <span class="paid-rtp-text font-mono tabular-nums font-bold ${paidRtpColor}">${m.paidRtp.toFixed(1)}%</span>
+                <span class="paid-rtp-text font-mono tabular-nums font-bold ${paidRtpColor}">${m.hasCash ? m.paidRtp.toFixed(1) + '%' : '—'}</span>
               </div>
               <div>
                 <span class="text-[10px] text-slate-500 block">Postal RTP (${fmtGBP(cfg.postalCost)})</span>
-                <span class="postal-rtp-text font-mono tabular-nums font-bold ${m.postalRtp >= 100 ? 'text-cyan-400' : 'text-slate-400'}">${m.postalRtp.toFixed(1)}%</span>
+                <span class="postal-rtp-text font-mono tabular-nums font-bold ${m.postalRtp >= 100 ? 'text-cyan-400' : 'text-slate-400'}">${m.hasCash ? m.postalRtp.toFixed(1) + '%' : '—'}</span>
               </div>
             </div>
 
-            <!-- Bankroll Sizing Box -->
-            <div class="sizing-box bg-[#1a2333]/80 border border-emerald-500/25 rounded-xl p-3 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Bankroll Sizing</span>
-                <span class="text-[10px] font-mono text-slate-400">${cfg.kellyFraction === 0.125 ? '1/8' : cfg.kellyFraction === 0.25 ? '1/4' : '1/2'} Kelly</span>
+            <!-- Recommended Ticket Count Pill -->
+            <div class="bg-[#1a2338]/80 border border-emerald-500/25 rounded-xl p-3 space-y-1">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="font-semibold uppercase tracking-wider text-slate-400">Recommended Sizing</span>
+                <span class="font-mono text-slate-400">${cfg.kellyFraction === 0.125 ? '1/8' : cfg.kellyFraction === 0.25 ? '1/4' : '1/2'} Kelly • ${cfg.maxCapPct}% Cap</span>
               </div>
-              <div class="action-text text-xs font-bold ${m.finalQty > 0 ? 'text-emerald-400' : m.isPostalArb ? 'text-cyan-300' : 'text-slate-300'}">${escapeHtml(m.suggestedAction)}</div>
-              <div class="grid grid-cols-3 gap-1 pt-1 border-t border-[#232e42] text-[10px] font-mono tabular-nums">
-                <div><span class="text-slate-500 block">Win %</span><span class="win-text text-slate-200">${m.winChancePct.toFixed(3)}%</span></div>
-                <div><span class="text-slate-500 block">Exp. Profit</span><span class="ev-text ${m.expectedProfit > 0 ? 'text-emerald-400' : 'text-slate-400'}">${m.expectedProfit >= 0 ? '+' : ''}${fmtGBP(m.expectedProfit, 2)}</span></div>
-                <div><span class="text-slate-500 block">Diluted RTP</span><span class="diluted-text text-cyan-300">${m.postBuyDilutedRtp.toFixed(1)}%</span></div>
-              </div>
+              <div class="action-text text-xs font-bold ${m.recTickets > 0 ? 'text-emerald-400' : m.isPostalArb ? 'text-cyan-300' : 'text-slate-300'}">${escapeHtml(m.ticketPillText)}</div>
             </div>
 
             <!-- Action Buttons -->
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" data-action="open-sizing" data-id="${escapeHtml(c.id)}"
+              <button type="button" data-action="open-sizing" data-key="${escapeHtml(c.key)}"
                 class="px-2.5 py-2 rounded-xl text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition-colors">
                 Size &amp; Dilution Calc
               </button>
-              <button type="button" data-action="sim-alert" data-id="${escapeHtml(c.id)}"
+              <button type="button" data-action="sim-alert" data-key="${escapeHtml(c.key)}"
                 class="px-2.5 py-2 rounded-xl text-[11px] font-semibold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 transition-colors">
                 Simulate &lt;60m Alert
               </button>
@@ -1133,35 +1259,42 @@
         `;
       }
 
-      // --- Ticket Sizing & Dilution Modal Logic ---
-      function openSizingModal(compId) {
-        activeSizingCompId = compId;
-        const comp = competitions.find((c) => c.id === compId);
+      // --- Size & Dilution Modal ---
+      function openSizingModal(key) {
+        const comp = getAllCompetitions().find((c) => c.key === key);
         if (!comp) return;
+        activeSizingKey = key;
 
         document.getElementById('sm-subtitle').textContent = `${comp.site} • ${comp.title}`;
-        document.getElementById('sm-bundle-qty').value = comp.bundleQty || 0;
-        document.getElementById('sm-bundle-price').value = comp.bundlePrice || 0;
+        const sold = simSoldMap[key] !== undefined ? simSoldMap[key] : comp.ticketsSold;
+        const m = analyzeComp(comp, sold);
+
+        // Initialize editable bundle tiers (Single, 5-pack, 10-for-8, 20-for-15)
+        const p = Math.max(0.01, comp.ticketPrice);
+        modalBundles = [
+          { name: 'Single Ticket', qty: 1, cost: Number(p.toFixed(2)), editable: false },
+          { name: '5-Pack (5 for 4.5)', qty: 5, cost: Number((p * 4.5).toFixed(2)), editable: true },
+          { name: '10-for-8 Bundle', qty: 10, cost: Number((p * 8).toFixed(2)), editable: true },
+          { name: '20-for-15 Bundle', qty: 20, cost: Number((p * 15).toFixed(2)), editable: true },
+        ];
 
         const slider = document.getElementById('sm-override-slider');
-        const sold = simSoldMap[comp.id] !== undefined ? simSoldMap[comp.id] : comp.sold;
-        const m = analyzeComp(comp, sold);
-        slider.value = Math.min(100, Math.max(1, m.finalQty || 1));
+        slider.value = Math.min(100, Math.max(1, m.recTickets || 1));
 
-        updateSizingModalContent();
+        updateSizingModal();
         const modal = document.getElementById('sizing-modal');
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       }
 
-      function updateSizingModalContent() {
-        const comp = competitions.find((c) => c.id === activeSizingCompId);
+      function updateSizingModal() {
+        const comp = getAllCompetitions().find((c) => c.key === activeSizingKey);
         if (!comp) return;
-        const sold = simSoldMap[comp.id] !== undefined ? simSoldMap[comp.id] : comp.sold;
+        const sold = simSoldMap[comp.key] !== undefined ? simSoldMap[comp.key] : comp.ticketsSold;
         const m = analyzeComp(comp, sold);
 
-        document.getElementById('sm-pre-rtp').textContent = `${m.paidRtp.toFixed(1)}%`;
-        document.getElementById('sm-post-rtp').textContent = `${m.postBuyDilutedRtp.toFixed(1)}%`;
+        document.getElementById('sm-pre-rtp').textContent = m.hasCash ? `${m.paidRtp.toFixed(1)}%` : '—';
+        document.getElementById('sm-post-rtp').textContent = m.hasCash ? `${m.postBuyDilutedRtp.toFixed(1)}%` : '—';
         document.getElementById('sm-ceiling').textContent = `${m.dilutionCeiling.toLocaleString('en-GB')} tix`;
 
         document.getElementById('sm-kelly-tag').textContent =
@@ -1171,44 +1304,16 @@
         document.getElementById('sm-full-kelly').textContent = `${m.fullKellyPct.toFixed(3)}%`;
         document.getElementById('sm-frac-kelly').textContent = `${m.fracKellyPct.toFixed(3)}%`;
         document.getElementById('sm-cap-gbp').textContent = fmtGBP(m.maxCapGbp, 2);
-        document.getElementById('sm-rec-buy').textContent = m.useBundle
-          ? `Bundle (${comp.bundleQty} for ${fmtGBP(comp.bundlePrice)})`
-          : `${m.finalQty} tix (${fmtGBP(m.finalSpend)})`;
+        document.getElementById('sm-rec-buy').textContent = `${m.recTickets} tix (${fmtGBP(m.finalSpend)})`;
 
-        // Bundle Comparison Table
-        const tbody = document.getElementById('sm-bundle-tbody');
-        const singleCapOk = comp.ticketPrice <= m.maxCapGbp ? 'Within Cap' : 'Over Cap';
-        let rows = `
-          <tr>
-            <td class="py-2 font-sans">Single Ticket</td>
-            <td class="py-2">${fmtGBP(comp.ticketPrice, 2)}</td>
-            <td class="py-2 ${m.paidRtp >= 100 ? 'text-emerald-400' : 'text-rose-400'}">${m.paidRtp.toFixed(1)}%</td>
-            <td class="py-2 text-slate-400">${singleCapOk}</td>
-          </tr>
-        `;
-        if (m.hasBundle) {
-          const capOk = comp.bundlePrice <= m.maxCapGbp;
-          rows += `
-            <tr>
-              <td class="py-2 font-sans text-cyan-300">Bundle (${comp.bundleQty} for ${fmtGBP(comp.bundlePrice)})</td>
-              <td class="py-2">${fmtGBP(m.bundleUnitPrice, 2)}</td>
-              <td class="py-2 ${m.bundleRtp >= 100 ? 'text-emerald-400' : 'text-rose-400'}">${m.bundleRtp.toFixed(1)}%</td>
-              <td class="py-2 ${capOk ? 'text-emerald-400' : 'text-amber-400'}">${capOk ? 'Within Cap' : 'Exceeds Cap'}</td>
-            </tr>
-          `;
-        } else {
-          rows += `<tr><td colspan="4" class="py-2 font-sans text-slate-500">Enter a Bundle Qty &amp; Price above to compare.</td></tr>`;
-        }
-        tbody.innerHTML = rows;
-
-        // Manual Override Slider
+        // Manual 1-100 Override Slider
         const ovQty = parseInt(document.getElementById('sm-override-slider').value, 10) || 1;
         document.getElementById('sm-override-label').textContent = `${ovQty} ticket${ovQty > 1 ? 's' : ''}`;
         const ovSpend = ovQty * comp.ticketPrice;
         const ovPostSold = sold + ovQty;
         const ovWin = (ovQty / ovPostSold) * 100;
-        const ovRtp = ((ovQty / ovPostSold) * comp.cashAlt / ovSpend) * 100;
-        const ovEv = (ovQty / ovPostSold) * comp.cashAlt - ovSpend;
+        const ovRtp = comp.cashAlternative > 0 ? ((ovQty / ovPostSold) * comp.cashAlternative / ovSpend) * 100 : 0;
+        const ovEv = comp.cashAlternative > 0 ? (ovQty / ovPostSold) * comp.cashAlternative - ovSpend : -ovSpend;
 
         document.getElementById('sm-ov-spend').textContent = fmtGBP(ovSpend, 2);
         document.getElementById('sm-ov-win').textContent = `${ovWin.toFixed(3)}%`;
@@ -1218,13 +1323,55 @@
         const evEl = document.getElementById('sm-ov-ev');
         evEl.textContent = `${ovEv >= 0 ? '+' : ''}${fmtGBP(ovEv, 2)}`;
         evEl.className = `font-mono tabular-nums font-bold ${ovEv >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+        // Bundle Comparison Table
+        const tbody = document.getElementById('sm-bundle-tbody');
+        tbody.innerHTML = modalBundles
+          .map((b, idx) => {
+            const unit = b.cost / b.qty;
+            const postS = sold + b.qty;
+            const bRtp = comp.cashAlternative > 0 && b.cost > 0 ? ((b.qty / postS) * comp.cashAlternative / b.cost) * 100 : 0;
+            const bEv = comp.cashAlternative > 0 ? (b.qty / postS) * comp.cashAlternative - b.cost : -b.cost;
+            return `
+              <tr>
+                <td class="py-2 font-sans text-slate-200">${escapeHtml(b.name)}</td>
+                <td class="py-2">
+                  ${b.editable
+                    ? `<input type="number" step="0.01" min="0.01" data-bundle-idx="${idx}" value="${b.cost.toFixed(2)}" class="w-20 bg-[#131a2a] border border-[#232f46] rounded px-1.5 py-0.5 text-right text-slate-100 focus:outline-none focus:border-emerald-500" />`
+                    : fmtGBP(b.cost, 2)}
+                </td>
+                <td class="py-2">${fmtGBP(unit, 2)}</td>
+                <td class="py-2 ${bRtp >= 100 ? 'text-emerald-400 font-bold' : 'text-rose-400'}">${bRtp.toFixed(1)}%</td>
+                <td class="py-2 ${bEv >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${bEv >= 0 ? '+' : ''}${fmtGBP(bEv, 2)}</td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      // --- Quick Local Override Modal ---
+      function openOverrideModal(key) {
+        const comp = getAllCompetitions().find((c) => c.key === key);
+        if (!comp) return;
+        activeOverrideKey = key;
+        document.getElementById('ov-title').textContent = comp.title;
+        document.getElementById('ov-cash').value = comp.cashAlternative || '';
+        if (comp.closeMs) {
+          const dt = new Date(comp.closeMs - new Date().getTimezoneOffset() * 60000);
+          document.getElementById('ov-closetime').value = dt.toISOString().slice(0, 16);
+        } else {
+          document.getElementById('ov-closetime').value = '';
+        }
+        const m = document.getElementById('override-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
       }
 
       // --- Smart Paste Parser ---
       function parseListingText(raw) {
         const text = raw.trim();
         if (!text) return null;
-        const out = { title: '', site: 'UK Comp Site', cashAlt: '', ticketPrice: '', sold: '', maxTickets: '', mins: 55 };
+        const out = { title: '', site: '7 Days Performance', cashAlt: '', ticketPrice: '', sold: '', maxTickets: '', mins: 55 };
 
         const sites = ['7 Days Performance', 'Dream Car Giveaways', 'Rev Comps', 'Elite Competitions', 'BOTB'];
         for (const s of sites) {
@@ -1233,13 +1380,11 @@
             break;
           }
         }
-
         const ratio = text.match(/([\d,]+)\s*(?:\/|of)\s*([\d,]+)/i);
         if (ratio) {
           out.sold = parseInt(ratio[1].replace(/,/g, ''), 10);
           out.maxTickets = parseInt(ratio[2].replace(/,/g, ''), 10);
         }
-
         const gbp = [...text.matchAll(/£\s*([\d,]+(?:\.\d{1,2})?)\s*(k)?/gi)].map((m) => {
           let n = parseFloat(m[1].replace(/,/g, ''));
           if (m[2]) n *= 1000;
@@ -1251,45 +1396,49 @@
           if (small.length) out.ticketPrice = Math.min(...small);
           if (big.length) out.cashAlt = Math.max(...big);
         }
-
         const mMatch = text.match(/(\d+)\s*(?:mins?|minutes?)/i);
         const hMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:hrs?|hours?)/i);
         if (mMatch) out.mins = parseInt(mMatch[1], 10);
         else if (hMatch) out.mins = Math.round(parseFloat(hMatch[1]) * 60);
 
-        out.title = text.split(/[|•-]/)[0].trim().slice(0, 70) || 'Imported Competition';
+        out.title = text.split(/[|•-]/)[0].trim().slice(0, 75) || 'Imported Competition';
         return out;
       }
 
-      // --- 1-Second Live Loop (Clock, Countdowns & 60m Alert Engine) ---
-      function tick() {
+      // --- 1-Second Clock/Countdown & 15-Second Alert Engine ---
+      function tickClockAndCountdowns() {
         document.getElementById('live-clock').textContent = new Date().toLocaleTimeString('en-GB');
-
-        let anyAlertFired = false;
-        competitions.forEach((c) => {
-          const msLeft = c.closeTime - Date.now();
-          const cdEl = document.querySelector(`[data-countdown-id="${c.id}"]`);
+        getAllCompetitions().forEach((c) => {
+          const cdEl = document.querySelector(`[data-countdown-key="${CSS.escape(c.key)}"]`);
           if (cdEl) {
-            cdEl.textContent = fmtCountdown(msLeft);
+            cdEl.textContent = fmtCountdown(c.closeMs ? c.closeMs - Date.now() : null);
           }
+        });
+      }
 
-          // Check 60-minute alert trigger
-          if (c.tracked && !c.alerted && msLeft > 0 && msLeft <= 60 * 60 * 1000) {
-            const sold = simSoldMap[c.id] !== undefined ? simSoldMap[c.id] : c.sold;
+      function check60MinAlerts() {
+        let changed = false;
+        getAllCompetitions().forEach((c) => {
+          if (!c.tracked || alertedIds[c.key] || !c.closeMs) return;
+          const msLeft = c.closeMs - Date.now();
+          if (msLeft > 0 && msLeft <= 60 * 60 * 1000) {
+            const sold = simSoldMap[c.key] !== undefined ? simSoldMap[c.key] : c.ticketsSold;
             const m = analyzeComp(c, sold);
-            if (m.bestPaidRtp >= cfg.minAlertRtp) {
-              c.alerted = true;
-              anyAlertFired = true;
+            if (m.hasCash && m.paidRtp >= cfg.minAlertRtp) {
+              alertedIds[c.key] = true;
+              changed = true;
               triggerSnipeAlert(c, m, false);
             }
           }
         });
-
-        if (anyAlertFired) saveComps();
+        if (changed) saveAlerted();
       }
 
-      // --- Bind UI Events ---
+      // --- Event Bindings ---
       function bindEvents() {
+        // Refresh Feed
+        document.getElementById('btn-refresh-feed').addEventListener('click', () => fetchDataJson(true));
+
         // Bankroll Settings
         const syncCfg = () => {
           cfg.bankroll = Math.max(0, parseFloat(document.getElementById('cfg-bankroll').value) || 0);
@@ -1299,7 +1448,7 @@
           cfg.minAlertRtp = parseFloat(document.getElementById('cfg-min-rtp').value) || 100;
           saveCfg();
           renderCards();
-          if (activeSizingCompId) updateSizingModalContent();
+          if (activeSizingKey) updateSizingModal();
         };
         ['cfg-bankroll', 'cfg-kelly', 'cfg-max-cap', 'cfg-postal', 'cfg-min-rtp'].forEach((id) => {
           document.getElementById(id).addEventListener('input', syncCfg);
@@ -1309,28 +1458,27 @@
         // Browser Alerts Permission
         document.getElementById('btn-enable-alerts').addEventListener('click', () => {
           if (!('Notification' in window)) {
-            showSnipeToast('Browser Alerts Unavailable', 'Your browser does not support native notifications. In-app alerts & chimes will still work.', 'System', 100);
+            showToast('In-App Alerts Only', 'Your browser does not support native notifications. Chime and toasts remain active.', 'amber');
             return;
           }
-          Notification.requestPermission().then(() => {
-            updateNotificationStatusUI();
-          });
+          Notification.requestPermission().then(updateNotificationStatusUI);
         });
 
         // Chime Toggle
         document.getElementById('btn-toggle-chime').addEventListener('click', () => {
           cfg.chimeEnabled = !cfg.chimeEnabled;
           saveCfg();
-          document.getElementById('chime-label').textContent = cfg.chimeEnabled ? 'Chime: ON' : 'Chime: OFF';
-          document.getElementById('chime-icon-wrap').className = cfg.chimeEnabled ? 'text-emerald-400' : 'text-slate-500';
+          document.getElementById('btn-toggle-chime').className = cfg.chimeEnabled
+            ? 'p-2 rounded-xl bg-[#131a2a] hover:bg-[#1a2338] border border-[#232f46] text-emerald-400 transition-colors'
+            : 'p-2 rounded-xl bg-[#131a2a] hover:bg-[#1a2338] border border-[#232f46] text-slate-500 transition-colors';
           if (cfg.chimeEnabled) playAlertChime();
         });
 
         // Test Alert
         document.getElementById('btn-test-alert').addEventListener('click', () => {
-          const sample = competitions[0] || buildDemoCompetitions()[0];
-          const m = analyzeComp(sample);
-          triggerSnipeAlert(sample, m, true);
+          const all = getAllCompetitions();
+          const sample = all[0] || buildDemoCompetitions()[0];
+          triggerSnipeAlert(sample, analyzeComp(sample), true);
         });
 
         // History Drawer
@@ -1359,99 +1507,107 @@
           if (!btn) return;
           activeFilter = btn.dataset.filter;
           document.querySelectorAll('.filter-pill').forEach((p) => {
-            p.className =
-              p.dataset.filter === activeFilter
-                ? 'filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-950 transition-colors'
-                : 'filter-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-[#0b0f17] text-slate-400 hover:text-slate-200 border border-[#232e42] transition-colors';
+            p.className = p.dataset.filter === activeFilter
+              ? 'filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-950 transition-colors'
+              : 'filter-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-[#0b0f19] text-slate-400 hover:text-slate-200 border border-[#232f46] transition-colors';
           });
           renderCards();
         });
-
         document.getElementById('sort-select').addEventListener('change', (e) => {
           sortBy = e.target.value;
           renderCards();
         });
 
-        document.getElementById('btn-reset-demo').addEventListener('click', () => {
-          competitions = buildDemoCompetitions();
-          Object.keys(simSoldMap).forEach((k) => delete simSoldMap[k]);
-          saveComps();
-          renderCards();
-        });
-
-        // Card Interactions (Delegated)
+        // Delegated Card Clicks
         document.getElementById('cards-grid').addEventListener('click', (e) => {
           const btn = e.target.closest('button[data-action]');
           if (!btn) return;
-          const { action, id } = btn.dataset;
-          const comp = competitions.find((c) => c.id === id);
+          const { action, key } = btn.dataset;
+          const comp = getAllCompetitions().find((c) => c.key === key);
           if (!comp) return;
 
           if (action === 'toggle-track') {
-            comp.tracked = !comp.tracked;
-            if (comp.tracked) comp.alerted = false;
-            saveComps();
+            overrides[key] = { ...(overrides[key] || {}), tracked: !comp.tracked };
+            if (!comp.tracked) delete alertedIds[key];
+            saveOverrides();
+            saveAlerted();
+            renderCards();
+          } else if (action === 'open-override') {
+            openOverrideModal(key);
+          } else if (action === 'open-sizing') {
+            openSizingModal(key);
+          } else if (action === 'sim-alert') {
+            const sold = simSoldMap[key] !== undefined ? simSoldMap[key] : comp.ticketsSold;
+            triggerSnipeAlert(comp, analyzeComp(comp, sold), true);
+          } else if (action === 'reset-sim') {
+            delete simSoldMap[key];
             renderCards();
           } else if (action === 'delete') {
-            competitions = competitions.filter((c) => c.id !== id);
-            delete simSoldMap[id];
-            saveComps();
+            manualComps = manualComps.filter((m) => getCompKey(m) !== key);
+            delete simSoldMap[key];
+            saveManual();
             renderCards();
-          } else if (action === 'open-sizing') {
-            openSizingModal(id);
-          } else if (action === 'sim-alert') {
-            const sold = simSoldMap[id] !== undefined ? simSoldMap[id] : comp.sold;
-            triggerSnipeAlert(comp, analyzeComp(comp, sold), true);
           }
         });
 
-        // Simulate Close Slider on Cards
+        // Card Simulate Close Slider
         document.getElementById('cards-grid').addEventListener('input', (e) => {
-          if (!e.target.dataset.simId) return;
-          const id = e.target.dataset.simId;
-          const val = parseInt(e.target.value, 10);
-          simSoldMap[id] = val;
-          const comp = competitions.find((c) => c.id === id);
-          if (!comp) return;
-          const m = analyzeComp(comp, val);
-          const card = e.target.closest('article');
-          if (!card) return;
-
-          card.querySelector('.sold-text').textContent = m.sold.toLocaleString('en-GB');
-          card.querySelector('.pct-text').textContent = `${m.pctSold.toFixed(1)}%`;
-          card.querySelector('.bar-fill').style.width = `${Math.min(100, m.pctSold).toFixed(1)}%`;
-          card.querySelector('.odds-text').textContent = `1 in ${Math.max(1, m.sold).toLocaleString('en-GB')}`;
-          card.querySelector('.paid-rtp-text').textContent = `${m.paidRtp.toFixed(1)}%`;
-          card.querySelector('.postal-rtp-text').textContent = `${m.postalRtp.toFixed(1)}%`;
-          card.querySelector('.action-text').textContent = m.suggestedAction;
-          card.querySelector('.win-text').textContent = `${m.winChancePct.toFixed(3)}%`;
-          card.querySelector('.ev-text').textContent = `${m.expectedProfit >= 0 ? '+' : ''}${fmtGBP(m.expectedProfit, 2)}`;
-          card.querySelector('.diluted-text').textContent = `${m.postBuyDilutedRtp.toFixed(1)}%`;
-          const vp = card.querySelector('.verdict-pill');
-          vp.textContent = m.verdict;
-          vp.className = `verdict-pill px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-bold border ${m.verdictClass}`;
-          renderKPIs();
+          if (!e.target.dataset.simKey) return;
+          const key = e.target.dataset.simKey;
+          simSoldMap[key] = parseInt(e.target.value, 10);
+          renderCards();
         });
 
         // Sizing Modal Events
         document.getElementById('btn-close-sizing').addEventListener('click', () => {
-          activeSizingCompId = null;
+          activeSizingKey = null;
           const m = document.getElementById('sizing-modal');
           m.classList.add('hidden');
           m.classList.remove('flex');
         });
-        document.getElementById('sm-override-slider').addEventListener('input', updateSizingModalContent);
-        const onBundleEdit = () => {
-          const comp = competitions.find((c) => c.id === activeSizingCompId);
-          if (!comp) return;
-          comp.bundleQty = Math.max(0, parseInt(document.getElementById('sm-bundle-qty').value, 10) || 0);
-          comp.bundlePrice = Math.max(0, parseFloat(document.getElementById('sm-bundle-price').value) || 0);
-          saveComps();
-          updateSizingModalContent();
-          renderCards();
+        document.getElementById('sm-override-slider').addEventListener('input', updateSizingModal);
+        document.getElementById('sm-bundle-tbody').addEventListener('input', (e) => {
+          if (e.target.dataset.bundleIdx === undefined) return;
+          const idx = parseInt(e.target.dataset.bundleIdx, 10);
+          const val = parseFloat(e.target.value);
+          if (modalBundles[idx] && val > 0) {
+            modalBundles[idx].cost = val;
+            updateSizingModal();
+          }
+        });
+
+        // Override Modal Events
+        const closeOv = () => {
+          activeOverrideKey = null;
+          const m = document.getElementById('override-modal');
+          m.classList.add('hidden');
+          m.classList.remove('flex');
         };
-        document.getElementById('sm-bundle-qty').addEventListener('input', onBundleEdit);
-        document.getElementById('sm-bundle-price').addEventListener('input', onBundleEdit);
+        document.getElementById('btn-close-override').addEventListener('click', closeOv);
+        document.getElementById('btn-cancel-override').addEventListener('click', closeOv);
+        document.getElementById('btn-clear-override').addEventListener('click', () => {
+          if (activeOverrideKey && overrides[activeOverrideKey]) {
+            delete overrides[activeOverrideKey].cashAlternative;
+            delete overrides[activeOverrideKey].closingTime;
+            saveOverrides();
+          }
+          closeOv();
+          renderCards();
+        });
+        document.getElementById('override-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!activeOverrideKey) return;
+          const cashVal = Math.max(0, parseFloat(document.getElementById('ov-cash').value) || 0);
+          const dtVal = document.getElementById('ov-closetime').value;
+          overrides[activeOverrideKey] = {
+            ...(overrides[activeOverrideKey] || {}),
+            cashAlternative: cashVal,
+            closingTime: dtVal ? new Date(dtVal).toISOString() : null,
+          };
+          saveOverrides();
+          closeOv();
+          renderCards();
+        });
 
         // Add Competition Modal
         const openAdd = () => {
@@ -1486,7 +1642,6 @@
           document.getElementById('paste-input').value =
             '2023 BMW M3 Touring | 7 Days Performance | £55,000 Cash Alternative | £2.99 per ticket | 12,450 / 25,000 sold | Closes in 45 mins';
         });
-
         document.getElementById('btn-run-parse').addEventListener('click', () => {
           const p = parseListingText(document.getElementById('paste-input').value);
           if (!p) return;
@@ -1499,49 +1654,102 @@
           document.getElementById('af-mins').value = p.mins;
           switchAddTab('manual');
         });
-
         document.getElementById('add-form').addEventListener('submit', (e) => {
           e.preventDefault();
           const mins = Math.max(1, parseInt(document.getElementById('af-mins').value, 10) || 60);
           const sold = Math.max(0, parseInt(document.getElementById('af-sold').value, 10) || 0);
           const max = Math.max(sold, parseInt(document.getElementById('af-max').value, 10) || 1);
-          competitions.unshift({
-            id: 'comp-' + Date.now(),
+          manualComps.unshift({
+            id: 'manual-' + Date.now(),
+            site: document.getElementById('af-site').value.trim() || '7 Days Performance',
             title: document.getElementById('af-title').value.trim(),
-            site: document.getElementById('af-site').value.trim(),
-            cashAlt: parseFloat(document.getElementById('af-cash').value) || 0,
+            url: document.getElementById('af-url').value.trim(),
+            cashAlternative: parseFloat(document.getElementById('af-cash').value) || 0,
             ticketPrice: parseFloat(document.getElementById('af-price').value) || 0.99,
-            sold,
+            ticketsSold: sold,
             maxTickets: max,
-            closeTime: Date.now() + mins * 60 * 1000,
-            bundleQty: parseInt(document.getElementById('af-bqty').value, 10) || 0,
-            bundlePrice: parseFloat(document.getElementById('af-bprice').value) || 0,
-            tracked: true,
-            alerted: false,
+            closingTime: new Date(Date.now() + mins * 60 * 1000).toISOString(),
+            origin: 'manual',
           });
-          saveComps();
+          saveManual();
           document.getElementById('add-form').reset();
           closeAdd();
           renderCards();
         });
+
+        // Backup Export / Import Modal
+        const openBackup = () => {
+          document.getElementById('backup-msg').classList.add('hidden');
+          document.getElementById('backup-textarea').value = JSON.stringify({ cfg, manualComps, overrides }, null, 2);
+          const m = document.getElementById('backup-modal');
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+        };
+        const closeBackup = () => {
+          const m = document.getElementById('backup-modal');
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        };
+        document.getElementById('btn-open-backup').addEventListener('click', openBackup);
+        document.getElementById('btn-close-backup').addEventListener('click', closeBackup);
+
+        document.getElementById('btn-export-copy').addEventListener('click', () => {
+          const ta = document.getElementById('backup-textarea');
+          ta.select();
+          try {
+            document.execCommand('copy');
+            const msg = document.getElementById('backup-msg');
+            msg.textContent = 'Backup JSON copied to clipboard.';
+            msg.className = 'text-xs font-mono px-3 py-2 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+          } catch (e) {}
+        });
+
+        document.getElementById('btn-export-download').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify({ cfg, manualComps, overrides }, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'compsnipe-backup.json';
+          a.click();
+        });
+
+        document.getElementById('btn-import-json').addEventListener('click', () => {
+          const msg = document.getElementById('backup-msg');
+          try {
+            const parsed = JSON.parse(document.getElementById('backup-textarea').value);
+            if (parsed.cfg) { cfg = { ...cfg, ...parsed.cfg }; saveCfg(); }
+            if (Array.isArray(parsed.manualComps)) { manualComps = parsed.manualComps; saveManual(); }
+            if (parsed.overrides && typeof parsed.overrides === 'object') { overrides = parsed.overrides; saveOverrides(); }
+            applyCfgToInputs();
+            renderCards();
+            msg.textContent = 'Settings, overrides & manual draws restored!';
+            msg.className = 'text-xs font-mono px-3 py-2 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+          } catch (err) {
+            msg.textContent = 'Invalid JSON format. Please check your backup text.';
+            msg.className = 'text-xs font-mono px-3 py-2 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30';
+          }
+        });
       }
 
-      // --- Init ---
-      loadAll();
-      document.getElementById('cfg-bankroll').value = cfg.bankroll;
-      document.getElementById('cfg-kelly').value = String(cfg.kellyFraction);
-      document.getElementById('cfg-max-cap').value = cfg.maxCapPct;
-      document.getElementById('cfg-postal').value = cfg.postalCost.toFixed(2);
-      document.getElementById('cfg-min-rtp').value = String(cfg.minAlertRtp);
-      document.getElementById('chime-label').textContent = cfg.chimeEnabled ? 'Chime: ON' : 'Chime: OFF';
+      function applyCfgToInputs() {
+        document.getElementById('cfg-bankroll').value = cfg.bankroll;
+        document.getElementById('cfg-kelly').value = String(cfg.kellyFraction);
+        document.getElementById('cfg-max-cap').value = cfg.maxCapPct;
+        document.getElementById('cfg-postal').value = cfg.postalCost.toFixed(2);
+        document.getElementById('cfg-min-rtp').value = String(cfg.minAlertRtp);
+      }
 
+      // --- Boot ---
+      loadLocalState();
+      applyCfgToInputs();
       updateNotificationStatusUI();
       bindEvents();
-      renderCards();
       renderHistoryDrawer();
-      tick();
-      setInterval(tick, 1000);
+      fetchDataJson(false);
+      tickClockAndCountdowns();
+      setInterval(tickClockAndCountdowns, 1000);
+      setInterval(check60MinAlerts, 15000);
     })();
   </script>
 </body>
 </html>
+```
