@@ -2,87 +2,93 @@ import json
 import re
 from datetime import datetime, timezone
 from urllib.parse import urljoin
-import cloudscraper
-from bs4 import BeautifulSoup
+from playwright.sync_api import sync_playwright
 
 BASE_URL = "https://7daysperformance.co.uk"
-URLS_TO_TRY = [
-    f"{BASE_URL}/all-competitions",
-    f"{BASE_URL}/today",
-    BASE_URL,
-]
+TARGET_URL = f"{BASE_URL}/all-competitions"
 OUTPUT_FILE = "data.json"
 
 
 def parse_price(text):
-    # Match ticket prices like £0.39, £1.50, £9.99 (ignore large cash prizes like £27,000)
     matches = re.findall(r"£\s*(\d+(?:\.\d{1,2})?)", text)
     prices = [float(m) for m in matches if float(m) < 100]
     return prices[-1] if prices else 0.0
 
 
 def parse_cash_alt(text):
-    # First look for explicit "Cash Alternative: £27,000"
     m = re.search(r"Cash Alternative[:\s]*£\s*([\d,]+)", text, re.IGNORECASE)
     if m:
         return int(m.group(1).replace(",", ""))
-    # Fallback: look for large £ amounts in the title (e.g., "Win £10,000 Cash")
     m = re.search(r"£\s*([\d,]{4,})", text)
     if m:
         return int(m.group(1).replace(",", ""))
     return 0
 
 
-def parse_cards_from_html(html):
-    soup = BeautifulSoup(html, "html.parser")
+def fetch_competitions():
     competitions = []
     seen_urls = set()
 
-    # Find every link pointing to a /product/ page
-    for link_el in soup.select('a[href*="/product/"]'):
-        href = link_el.get("href", "").strip()
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+        )
+        page = context.new_page()
+        page.goto(TARGET_URL, wait_until="networkidle", timeout=60000)
+        page.wait_for_timeout(4000)  # Allow JS cards to finish rendering
+
+        print("Page title:", page.title())
+
+        # Grab all rendered links to /product/ pages via JS
+        items = page.evaluate("""() => {
+            const links = Array.from(document.querySelectorAll('a[href*="/product/"]'));
+            return links.map(a => {
+                let container = a;
+                for (let i = 0; i < 4; i++) {
+                    if (container.parentElement && container.innerText.length < 40) {
+                        container = container.parentElement;
+                    }
+                }
+                const heading = container.querySelector('h1, h2, h3, h4, p');
+                return {
+                    href: a.getAttribute('href'),
+                    title: heading ? heading.innerText.trim() : a.innerText.trim(),
+                    text: container.innerText.trim()
+                };
+            });
+        }""")
+
+        browser.close()
+
+    for item in items:
+        href = (item.get("href") or "").strip()
         if not href:
             continue
         full_url = urljoin(BASE_URL, href).split("?")[0]
         if full_url in seen_urls:
             continue
 
-        # Walk up to the nearest container that holds price/sold info
-        card = link_el
-        for _ in range(4):
-            if card.parent and len(card.get_text(" ", strip=True)) < 40:
-                card = card.parent
-            else:
-                break
-
-        card_text = card.get_text(" ", strip=True)
-        if not card_text or "£" not in card_text:
+        card_text = item.get("text") or ""
+        if "£" not in card_text:
             continue
 
         seen_urls.add(full_url)
 
-        # Extract title from heading or link text
-        title_el = card.select_one("h1, h2, h3, h4, p")
-        title = title_el.get_text(" ", strip=True) if title_el else link_el.get_text(" ", strip=True)
-        if not title or len(title) < 4:
-            title = full_url.rstrip("/").split("/")[-1].replace("-", " ").title()
-
+        title = item.get("title") or full_url.rstrip("/").split("/")[-1].replace("-", " ").title()
         ticket_price = parse_price(card_text)
         cash_alt = parse_cash_alt(card_text)
 
-        # Extract ticket ratio (e.g., "17,245 / 24,999") or percentage ("sold: 68 %")
         sold, total = 0, 0
         ratio_match = re.search(r"([\d,]+)\s*/\s*([\d,]+)", card_text)
         if ratio_match:
             sold = int(ratio_match.group(1).replace(",", ""))
             total = int(ratio_match.group(2).replace(",", ""))
         else:
-            pct_match = re.search(r"sold[:\s]*(\d+(?:\.\d+)?)\s*%", card_text, re.IGNORECASE)
-            if not pct_match:
-                pct_match = re.search(r"(\d+(?:\.\d+)?)\s*%", card_text)
+            pct_match = re.search(r"(\d+(?:\.\d+)?)\s*%", card_text)
             if pct_match:
                 pct = float(pct_match.group(1))
-                total = 1000  # Estimated base when only % is shown on the listing grid
+                total = 1000
                 sold = int((pct / 100.0) * total)
 
         competitions.append({
@@ -99,26 +105,6 @@ def parse_cards_from_html(html):
         })
 
     return competitions
-
-
-def fetch_competitions():
-    scraper = cloudscraper.create_scraper(
-        browser={"browser": "chrome", "platform": "windows", "mobile": False}
-    )
-
-    for url in URLS_TO_TRY:
-        print(f"Trying {url}...")
-        resp = scraper.get(url, timeout=30)
-        print(f"Status: {resp.status_code}, Length: {len(resp.text)} chars")
-        if resp.status_code != 200:
-            continue
-
-        comps = parse_cards_from_html(resp.text)
-        print(f"Found {len(comps)} competitions on {url}")
-        if comps:
-            return comps
-
-    return []
 
 
 if __name__ == "__main__":
