@@ -1,31 +1,31 @@
 {
   "source": "7 Days Performance",
-  "updatedAt": "2027-01-02T13:16:23.668520+00:00",
+  "updatedAt": "2027-01-02T14:02:00.668873+00:00",
   "count": 48,
   "competitions": [
     {
       "id": "7dp-1",
       "site": "7 Days Performance",
-      "title": "Draw Today 10pm\nWin This BMW X3M Competition + \u00a32,000 Cash!\nCash Alternative: \u00a348,000\n\u00a30.18\nSOLD: 46 %\nEnter now",
+      "title": "Draw Today 10pm\nWin This BMW X3M Competition + \u00a32,000 Cash!\nCash Alternative: \u00a348,000\n\u00a30.18\nSOLD: 48 %\nEnter now",
       "url": "https://7daysperformance.co.uk/product/win-bmw-x3m-020127",
       "ticketPrice": 0.18,
-      "ticketsSold": 460,
+      "ticketsSold": 480,
       "maxTickets": 1000,
       "cashAlternative": 48000,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667307+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667369+00:00"
     },
     {
       "id": "7dp-2",
       "site": "7 Days Performance",
-      "title": "Draw Today 10pm\nWin \u00a31,000 Tax Free Cash #97!\n\ud83d\ude31 Cheapest Tickets Ever On This! \ud83d\ude31\n\u00a30.02\nSOLD: 60 %\nEnter now",
+      "title": "Draw Today 10pm\nWin \u00a31,000 Tax Free Cash #97!\n\ud83d\ude31 Cheapest Tickets Ever On This! \ud83d\ude31\n\u00a30.02\nSOLD: 62 %\nEnter now",
       "url": "https://7daysperformance.co.uk/product/win-1-000-tax-free-cash-97",
       "ticketPrice": 0.02,
-      "ticketsSold": 600,
+      "ticketsSold": 620,
       "maxTickets": 1000,
       "cashAlternative": 1000,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667447+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667533+00:00"
     },
     {
       "id": "7dp-3",
@@ -33,59 +33,59 @@
       "title": "Draw Today 10pm\nThe FREE Daily Instant Win! - \u00a3100 Site Credit End Prize!\nSPEND \u00a31, WE'LL MAKE IT A \u00a3500 END PRIZE!\n\u00a30.0",
       "url": "https://7daysperformance.co.uk/product/win-saturday-free-020127",
       "ticketPrice": 0.0,
-      "ticketsSold": 290,
+      "ticketsSold": 310,
       "maxTickets": 1000,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667489+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667588+00:00"
     },
     {
       "id": "7dp-4",
       "site": "7 Days Performance",
-      "title": "Draw Today 10pm\nWin This PS5 Digital Edition & Grand Theft Auto VI!\nCash Alternative: \u00a3450\n\u00a30.79\nSOLD: 37 %\nEnter now",
+      "title": "Draw Today 10pm\nWin This PS5 Digital Edition & Grand Theft Auto VI!\nCash Alternative: \u00a3450\n\u00a30.79\nSOLD: 38 %\nEnter now",
       "url": "https://7daysperformance.co.uk/product/win-this-ps5-digital-edition-grand-theft-auto-vi-7",
       "ticketPrice": 0.79,
-      "ticketsSold": 370,
+      "ticketsSold": 380,
       "maxTickets": 1000,
       "cashAlternative": 450,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667519+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667625+00:00"
     },
     {
       "id": "7dp-5",
       "site": "7 Days Performance",
-      "title": "Draw Today 10pm\nWin \u00a3500 Tax Free Cash #92!\n\u00a31.00\nSOLD: 34 %\nEnter now",
+      "title": "Draw Today 10pm\nWin \u00a3500 Tax Free Cash #92!\n\u00a31.00\nSOLD: 36 %\nEnter now",
       "url": "https://7daysperformance.co.uk/product/win-500-tax-free-cash-92",
       "ticketPrice": 1.0,
-      "ticketsSold": 340,
+      "ticketsSold": 360,
       "maxTickets": 1000,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667542+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667656+00:00"
     },
     {
       "id": "7dp-6",
       "site": "7 Days Performance",
-      "title": "Draw Today 10pm\nWin A Nintendo Switch 2 + Mario World!\nCash Alternative: \u00a3375\n\u00a30.69\nSOLD: 45 %\nEnter now",
+      "title": "Draw Today 10pm\nWin A Nintendo Switch 2 + Mario World!\nCash Alternative: \u00a3375\n\u00a30.69\nSOLD: 46 %\nEnter now",
       "url": "https://7daysperformance.co.uk/product/win-a-nintendo-switch-2-mario-world-6",
       "ticketPrice": 0.69,
-      "ticketsSold": 450,
+      "ticketsSold": 460,
       "maxTickets": 1000,
       "cashAlternative": 375,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667567+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667687+00:00"
     },
     {
       "id": "7dp-7",
       "site": "7 Days Performance",
-      "title": "Draw Today 10pm\nWin A 55\u201d Samsung 4K Smart TV!\nCash Alternative: \u00a3350\n\u00a30.20\nSOLD: 57 %\nEnter now",
+      "title": "Draw Today 10pm\nWin A 55\u201d Samsung 4K Smart TV!\nCash Alternative: \u00a3350\n\u00a30.20\nSOLD: 58 %\nEnter now",
       "url": "https://7daysperformance.co.uk/product/win-a-55-samsung-4k-smart-tv",
       "ticketPrice": 0.2,
-      "ticketsSold": 570,
+      "ticketsSold": 580,
       "maxTickets": 1000,
       "cashAlternative": 350,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667604+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667728+00:00"
     },
     {
       "id": "7dp-8",
@@ -97,31 +97,31 @@
       "maxTickets": 1000,
       "cashAlternative": 225,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667630+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667759+00:00"
     },
     {
       "id": "7dp-9",
       "site": "7 Days Performance",
-      "title": "Draw Today 10pm\nWin \u00a3250 Tax Free Cash #6!\n\ud83d\udcb0 \u00a3250 for a \u00a31! \ud83d\udcb0\n\u00a31.00\nSOLD: 34 %\nEnter now",
+      "title": "Draw Today 10pm\nWin \u00a3250 Tax Free Cash #6!\n\ud83d\udcb0 \u00a3250 for a \u00a31! \ud83d\udcb0\n\u00a31.00\nSOLD: 37 %\nEnter now",
       "url": "https://7daysperformance.co.uk/product/win-250-tax-free-cash-6",
       "ticketPrice": 1.0,
-      "ticketsSold": 340,
+      "ticketsSold": 370,
       "maxTickets": 1000,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667657+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667794+00:00"
     },
     {
       "id": "7dp-10",
       "site": "7 Days Performance",
-      "title": "Draw Today 10pm\nWin A Ninja Air Fryer!\n\ud83d\ude4c Tickets Only 1p! \ud83d\ude4c\nCash Alternative: \u00a3150\n\u00a30.01\nSOLD: 62 %\nEnter now",
+      "title": "Draw Today 10pm\nWin A Ninja Air Fryer!\n\ud83d\ude4c Tickets Only 1p! \ud83d\ude4c\nCash Alternative: \u00a3150\n\u00a30.01\nSOLD: 63 %\nEnter now",
       "url": "https://7daysperformance.co.uk/product/win-a-ninja-air-fryer-12",
       "ticketPrice": 0.01,
-      "ticketsSold": 620,
+      "ticketsSold": 630,
       "maxTickets": 1000,
       "cashAlternative": 150,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667682+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667825+00:00"
     },
     {
       "id": "7dp-11",
@@ -133,7 +133,7 @@
       "maxTickets": 1000,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667706+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667853+00:00"
     },
     {
       "id": "7dp-12",
@@ -145,7 +145,7 @@
       "maxTickets": 0,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667724+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667878+00:00"
     },
     {
       "id": "7dp-13",
@@ -157,7 +157,7 @@
       "maxTickets": 0,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667741+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667901+00:00"
     },
     {
       "id": "7dp-14",
@@ -169,19 +169,19 @@
       "maxTickets": 0,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667756+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667923+00:00"
     },
     {
       "id": "7dp-15",
       "site": "7 Days Performance",
-      "title": "Closing Tomorrow 8:30pm\n50/50 Jackpot Ticket Booster!\n\ud83c\udfe1 Win Dream Home Tickets \ud83c\udfe1\n\u00a30.50\nSOLD: 29 %\nEnter now",
+      "title": "Closing Tomorrow 8:30pm\n50/50 Jackpot Ticket Booster!\n\ud83c\udfe1 Win Dream Home Tickets \ud83c\udfe1\n\u00a30.50\nSOLD: 30 %\nEnter now",
       "url": "https://7daysperformance.co.uk/product/50-50-jackpot-ticket-booster-2",
       "ticketPrice": 0.5,
       "ticketsSold": 50,
       "maxTickets": 50,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667772+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667943+00:00"
     },
     {
       "id": "7dp-16",
@@ -193,7 +193,7 @@
       "maxTickets": 1000,
       "cashAlternative": 38000,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667797+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.667976+00:00"
     },
     {
       "id": "7dp-17",
@@ -205,43 +205,43 @@
       "maxTickets": 1000,
       "cashAlternative": 12000,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667816+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668004+00:00"
     },
     {
       "id": "7dp-18",
       "site": "7 Days Performance",
-      "title": "Draw Tomorrow 10pm\n\u00a35,000 Cash + 30 Mystery Instant Wins!\n\ud83c\udf89 AUTO DRAW THIS SUNDAY \ud83c\udf89\n\u00a30.01\nSOLD: 19 %\nEnter now",
+      "title": "Draw Tomorrow 10pm\n\u00a35,000 Cash + 30 Mystery Instant Wins!\n\ud83c\udf89 AUTO DRAW THIS SUNDAY \ud83c\udf89\n\u00a30.01\nSOLD: 20 %\nEnter now",
       "url": "https://7daysperformance.co.uk/product/5-000-cash-30-mystery-instant-wins-7",
       "ticketPrice": 0.01,
-      "ticketsSold": 190,
+      "ticketsSold": 200,
       "maxTickets": 1000,
       "cashAlternative": 5000,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667838+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668034+00:00"
     },
     {
       "id": "7dp-19",
       "site": "7 Days Performance",
-      "title": "Draw Tomorrow 10pm\nWin This Road Legal Sur Ron LBX Electric Bike!\nCash Alternative: \u00a33,000\n\u00a30.02\nSOLD: 26 %\nEnter now",
+      "title": "Draw Tomorrow 10pm\nWin This Road Legal Sur Ron LBX Electric Bike!\nCash Alternative: \u00a33,000\n\u00a30.02\nSOLD: 27 %\nEnter now",
       "url": "https://7daysperformance.co.uk/product/win-surron-030127",
       "ticketPrice": 0.02,
-      "ticketsSold": 260,
+      "ticketsSold": 270,
       "maxTickets": 1000,
       "cashAlternative": 3000,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667860+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668062+00:00"
     },
     {
       "id": "7dp-20",
       "site": "7 Days Performance",
-      "title": "Draw Tomorrow 10pm\nWin \u00a32,000 Tax Free Cash!\n\u00a30.01\nSOLD: 27 %\nEnter now",
+      "title": "Draw Tomorrow 10pm\nWin \u00a32,000 Tax Free Cash!\n\u00a30.01\nSOLD: 28 %\nEnter now",
       "url": "https://7daysperformance.co.uk/product/win-2-000-tax-free-cash-5",
       "ticketPrice": 0.01,
-      "ticketsSold": 270,
+      "ticketsSold": 280,
       "maxTickets": 1000,
       "cashAlternative": 2000,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667884+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668088+00:00"
     },
     {
       "id": "7dp-21",
@@ -253,7 +253,7 @@
       "maxTickets": 1000,
       "cashAlternative": 1000,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667904+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668114+00:00"
     },
     {
       "id": "7dp-22",
@@ -265,7 +265,7 @@
       "maxTickets": 1000,
       "cashAlternative": 1000,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667925+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668142+00:00"
     },
     {
       "id": "7dp-23",
@@ -277,19 +277,19 @@
       "maxTickets": 1000,
       "cashAlternative": 1000,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667943+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668167+00:00"
     },
     {
       "id": "7dp-24",
       "site": "7 Days Performance",
-      "title": "Draw Tomorrow 10pm\nWin An Xbox Series X & GTA VI!\nCash Alternative: \u00a3500\n\u00a30.79\nSOLD: 9 %\nEnter now",
+      "title": "Draw Tomorrow 10pm\nWin An Xbox Series X & GTA VI!\nCash Alternative: \u00a3500\n\u00a30.79\nSOLD: 10 %\nEnter now",
       "url": "https://7daysperformance.co.uk/product/win-an-xbox-series-x-gta-vi-16",
       "ticketPrice": 0.79,
-      "ticketsSold": 90,
+      "ticketsSold": 100,
       "maxTickets": 1000,
       "cashAlternative": 500,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667961+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668191+00:00"
     },
     {
       "id": "7dp-25",
@@ -301,7 +301,7 @@
       "maxTickets": 1000,
       "cashAlternative": 500,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667979+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668217+00:00"
     },
     {
       "id": "7dp-26",
@@ -313,7 +313,7 @@
       "maxTickets": 1000,
       "cashAlternative": 450,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.667999+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668243+00:00"
     },
     {
       "id": "7dp-27",
@@ -325,7 +325,7 @@
       "maxTickets": 1000,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668017+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668267+00:00"
     },
     {
       "id": "7dp-28",
@@ -337,7 +337,7 @@
       "maxTickets": 1000,
       "cashAlternative": 135,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668037+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668294+00:00"
     },
     {
       "id": "7dp-29",
@@ -349,7 +349,7 @@
       "maxTickets": 1000,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668061+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668323+00:00"
     },
     {
       "id": "7dp-30",
@@ -361,7 +361,7 @@
       "maxTickets": 0,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668079+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668347+00:00"
     },
     {
       "id": "7dp-31",
@@ -373,7 +373,7 @@
       "maxTickets": 0,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668095+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668370+00:00"
     },
     {
       "id": "7dp-32",
@@ -385,7 +385,7 @@
       "maxTickets": 0,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668111+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668393+00:00"
     },
     {
       "id": "7dp-33",
@@ -397,7 +397,7 @@
       "maxTickets": 1000,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668130+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668420+00:00"
     },
     {
       "id": "7dp-34",
@@ -409,7 +409,7 @@
       "maxTickets": 0,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668146+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668444+00:00"
     },
     {
       "id": "7dp-35",
@@ -421,7 +421,7 @@
       "maxTickets": 0,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668187+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668466+00:00"
     },
     {
       "id": "7dp-36",
@@ -433,7 +433,7 @@
       "maxTickets": 1000,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668220+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668529+00:00"
     },
     {
       "id": "7dp-37",
@@ -445,7 +445,7 @@
       "maxTickets": 0,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668247+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668561+00:00"
     },
     {
       "id": "7dp-38",
@@ -457,7 +457,7 @@
       "maxTickets": 0,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668264+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668588+00:00"
     },
     {
       "id": "7dp-39",
@@ -469,7 +469,7 @@
       "maxTickets": 1000,
       "cashAlternative": 44000,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668287+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668620+00:00"
     },
     {
       "id": "7dp-40",
@@ -481,7 +481,7 @@
       "maxTickets": 1000,
       "cashAlternative": 1500,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668307+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668646+00:00"
     },
     {
       "id": "7dp-41",
@@ -493,7 +493,7 @@
       "maxTickets": 1000,
       "cashAlternative": 1000,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668329+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668674+00:00"
     },
     {
       "id": "7dp-42",
@@ -505,7 +505,7 @@
       "maxTickets": 1000,
       "cashAlternative": 1000,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668376+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668704+00:00"
     },
     {
       "id": "7dp-43",
@@ -517,7 +517,7 @@
       "maxTickets": 1000,
       "cashAlternative": 500,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668402+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668728+00:00"
     },
     {
       "id": "7dp-44",
@@ -529,7 +529,7 @@
       "maxTickets": 1000,
       "cashAlternative": 450,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668424+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668754+00:00"
     },
     {
       "id": "7dp-45",
@@ -541,7 +541,7 @@
       "maxTickets": 1000,
       "cashAlternative": 225,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668442+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668778+00:00"
     },
     {
       "id": "7dp-46",
@@ -553,7 +553,7 @@
       "maxTickets": 1000,
       "cashAlternative": 0,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668464+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668805+00:00"
     },
     {
       "id": "7dp-47",
@@ -565,7 +565,7 @@
       "maxTickets": 1000,
       "cashAlternative": 150,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668484+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668831+00:00"
     },
     {
       "id": "7dp-48",
@@ -577,7 +577,7 @@
       "maxTickets": 1000,
       "cashAlternative": 250000,
       "closingTime": null,
-      "lastUpdated": "2027-01-02T13:16:23.668506+00:00"
+      "lastUpdated": "2027-01-02T14:02:00.668859+00:00"
     }
   ]
 }
